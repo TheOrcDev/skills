@@ -52,6 +52,7 @@ Plain white TikTok-style captions, not a colored karaoke highlight.
 - Type: bold sans (about 64-80 px on 1080 wide), all white. A 2-3 px dark stroke plus a soft shadow for legibility. No fill plate.
 - No colored active-word highlight, no green, no amber, no yellow on the spoken word. Every word in the chunk is the same white.
 - Chunks: short, 1-3 words or one short line. One line only. Synced to word timestamps.
+- **Centered on the frame (2026-12-01).** Every caption line is centered exactly on the frame's horizontal center, x 540: a center-anchored text box symmetric about x 540 with `text-align: center`. Never left-anchored, and never centered on the x 120-888 safe band (its middle is x 504). The same goes for the one-line hook and the CTA line. If a centered line would cross the right rail (x 888, or x 780 below y 840), shorten the chunk or step the size down. Never shift it off-center to fit. Verify on rendered frames: each line's ink center is x 540 +/- 3 px.
 - Placement: in the safe area, never on his face, hair, forehead, eyes, nose or mouth. On a full talking-head, follow the Ghostex hook layout: during the open, captions can sit in the gap between the hook title and his hair; later they sit under the chin or on the chest (lower-middle safe zone, still above the bottom about 350 px). On a split, sit them at the seam, never on the eyes. Keep 150 px off the right rail.
 - These sizes and colors are for the caption track only. The opening hook title stays 56-68 px Medium/Semibold, as above.
 

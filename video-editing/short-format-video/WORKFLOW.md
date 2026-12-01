@@ -100,6 +100,7 @@ Burned-in, plain white TikTok-style captions synced to word timestamps. Short 1-
 
 - Type: bold sans, about 64-80 px on 1080 wide, all white. A 2-3 px dark stroke plus a soft shadow. No fill plate.
 - No colored active-word highlight, no green, no amber, no yellow on the spoken word. Every word in the chunk is the same white. Do not copy the old karaoke / CapCut-style highlight.
+- Centered on the frame (2026-12-01): every caption line, the hook and the CTA line sit centered exactly on x 540 (center-anchored box symmetric about x 540, `text-align: center`), never left-anchored or centered on the x 120-888 band (middle x 504). If a centered line would cross the right rail, shorten the chunk or step the size down; never shift it off-center. Verify on rendered frames: ink center x 540 +/- 3 px.
 - These sizes and colors are for the caption track only. Do not use them on the opening hook title (that stays 56-68 px Medium/Semibold, see section 1).
 
 Caption y depends on layout. Never place captions on his face, hair, forehead, eyes, nose or mouth.
