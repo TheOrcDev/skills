@@ -47,7 +47,7 @@ Do not upload, post or send anything anywhere.
 - Use Remotion (React) for the edit. Each video folder gets its own small Remotion project. Do not share `node_modules` across folders unless it just works.
 - Render with Remotion's own headless shell (`npx remotion browser ensure`), not system Chrome (system Chrome produced mosaic/blank frames).
 - ffmpeg and ffprobe are on the machine (on the house Mac, `/opt/homebrew/bin`). Bun and Node are installed.
-- Remotion's bundler does not follow symlinks in `public/` (404 even with absolute links). Copy real files in: 1440x2560 CRF 12-14 proxies are sharp enough for 1080 output plus a modest punch-in (up to about 0.90 on the 0.72-0.78 base), and they render faster than 4K. Originals stay untouched.
+- Remotion's bundler does not follow symlinks in `public/` (404 even with absolute links). Copy real files in: 1440x2560 CRF 12-14 proxies are sharp enough for 1080 output plus a modest punch-in (up to about 1.15 on the full-frame base), and they render faster than 4K. Originals stay untouched.
 - Bundle once (`npx remotion bundle --out-dir work/bundle`) and render stills from that bundle (`renderStill`). Repeated `npx remotion still` per frame is slow. Contact sheets with ffmpeg `xstack` make review fast.
 
 ## Re-transcribe and silence cuts
@@ -79,20 +79,20 @@ On a 1080x1920 frame:
 - Sentence case or short Title Case. Not a full-line ALL CAPS blast. One keyword may take the accent color.
 - **Exactly one line.** Never wrap to 2 or more lines. If the phrase does not fit in the width band, rewrite it to a shorter punchy line that keeps the same meaning (no invented facts) and/or shrink the font slightly. About 3-6 words is typical.
 - Max block width 864 px (80% of 1080). Side margins at least 108 px; prefer 120 px so the glyphs sit inside x 120-960 (prefer max 768 px / x 120-888). No full-width, no edge-to-edge.
-- **Never on his face or forehead.** Place the one-line hook above his head, just below y 300 (typically starting y 310-360). Never above y 300: TikTok's For You tabs and Reels' header cover the top about 250 px; YouTube's vertical overlay keeps the top 288 px clear. Measure the top of his hair / forehead on the actual hook frames and leave a clear gap. The default talking-head scale (0.72-0.78, bottom-anchored, for the whole video; see [RULES.md](RULES.md)) is what creates that gap on current tight raws. The Ghostex hook is the reference: one-line hook just below y 300, captions in the clear space (often the gap above his hair). Do not park the hook on his forehead even if that falls inside the old y 320-560 box.
+- **Never on his face or forehead.** Place the one-line hook above his head, just below y 300 (typically starting y 310-360). Never above y 300: TikTok's For You tabs and Reels' header cover the top about 250 px; YouTube's vertical overlay keeps the top 288 px clear. Measure the top of his hair / forehead on the actual hook frames and leave a clear gap. The talking head is full frame (scale 1.0, never smaller; see [RULES.md](RULES.md)): if there is no clean gap above his hair, put the hook under his chin / on the chest instead of shrinking him. The Ghostex hook is the reference: one-line hook just below y 300, captions in the clear space (often the gap above his hair). Do not park the hook on his forehead even if that falls inside the old y 320-560 box.
 - Keep clear of the bottom about 350 px (TikTok / Reels / Shorts caption and music; published overlays reserve 660-672 px) and the right about 150-192 px (like/share rail; TikTok's rail is about 300 px from y 840 down).
 - The same y 300 floor applies to every overlay (CTA cards, title pills, logos, chips, captions). Nothing important above y 300. **No overlay may cover his face, hair, forehead or eyes**, not just the hook. Measure the face on the actual frames of that shot. Stay on the 0.72-0.78 scale (punch-ins only to about 0.82-0.90) so the upper band stays clear. If a graphic would still sit on his forehead, move it below the chin / onto the chest, or scale the head down so there is a clear gap. Do not park a closing CTA at y 372 on a tight crop.
 - Contrast: 2-3 px dark stroke plus a soft shadow, or a small rounded plate (padding 16-24 px, about 45-65% black) fitted to the words. Not a full-width bar.
 - Entrance: fade plus an 8-16 px rise, or fade plus scale 96% to 100%, 8-12 frames at 30 fps, ease-out. No slam, shake, bounce or overshoot spring.
 - Hold through the first spoken sentence, typically 1.5-2.5 s, fully landed at least 1.2 s. Fade off 4-8 frames at the Beat 1 hard cut.
 
-Current tight raws often have the hair around y 130-190 in a 1080x1920 fit, so a 1.0 crop leaves no room for the hook. The 0.72-0.78 bottom-anchored scale creates the gap above his head. Put the one-line hook in that gap, just below y 300. From the next batch the camera moves back (about arm's length, 60-80 cm, hair about 15-20% down in the raw); measure that headroom and recalibrate the scale, because a looser raw may need less scale-down. Instagram's profile grid crops covers to 3:4 (about y 240 to 1680); keep the same one-line hook on the cover, still clear of his face.
+The camera is framed for 9:16 now (2026-12-01), so the talking head runs full frame at scale 1.0. Measure his hair top on the real frames and put the one-line hook in the gap between y 300 and his hair. If there is no clean gap, put it under his chin / on the chest. Never shrink him to make room. Instagram's profile grid crops covers to 3:4 (about y 240 to 1680); keep the same one-line hook on the cover, still clear of his face.
 
 Measure placement on the final file, not only in CSS. Drawing guide lines at y 300, x 120 and x 888 on extracted frames (`drawbox`) makes width and forehead overlaps obvious. Confirm the hook is one line and that its plate does not overlap his hair or forehead. Confirm the same for every other overlay, including the closing CTA on punch-in close-ups.
 
 ### 2. Tight pacing
 
-Cut every silence, breath gap, false start and dead air between and inside parts. Join the parts seamlessly. Use subtle punch-in zooms on talking-head stretches every few seconds so the frame never feels static, but stay on the 0.72-0.78 base and only ease up to about 0.82-0.90. Never jump to 1.04-1.125. The final cut should feel fast but natural, not robotic. List pauses can be cut down to about 0.1 s and still sound natural.
+Cut every silence, breath gap, false start and dead air between and inside parts. Join the parts seamlessly. Use subtle punch-in zooms on talking-head stretches every few seconds so the frame never feels static, easing from full frame (1.0) up to about 1.08-1.15. Never go below 1.0. The final cut should feel fast but natural, not robotic. List pauses can be cut down to about 0.1 s and still sound natural.
 
 ### 3. Captions that work
 
@@ -144,14 +144,14 @@ Check SFX with numbers, not only by ear:
 
 ### 7. Ending
 
-End on his last line with the CTA visible (for example "Link in bio" / repo URL / site URL as text). The CTA must stay in a safe lane and **never on his face**. Stay on the 0.72-0.78 talking-head scale (punch-in at most 0.82-0.90) so the CTA can sit above his hair, just below y 300, or under the chin / on the chest. The upper band (y 320-560) is only valid when that band is clear of his hair and forehead. No long outro, no end card longer than about 1 s. A clean loop back to the hook is a plus.
+End on his last line with the CTA visible (for example "Link in bio" / repo URL / site URL as text). The CTA must stay in a safe lane and **never on his face**. He stays full frame (1.0 or a punch-in above it); the CTA sits above his hair just below y 300 when there is a clear gap, otherwise under the chin / on the chest. The upper band (y 320-560) is only valid when that band is clear of his hair and forehead. No long outro, no end card longer than about 1 s. A clean loop back to the hook is a plus.
 
 ## Safe-zone layouts that worked
 
 Use these as starting geometry, then measure on extracted frames.
 
-- Talking head scaled to 0.72-0.78 for the whole video, anchored to the bottom, on a solid plain `#07090a` background with a clean edge. **No blur around his head (2026-12-01):** no blurred fill, blurred copies of the video, blurred bars, or blurred or feathered edges. Prefer keeping him close to full frame now that the camera sits further back. Punch-ins ease up to about 0.82-0.90 only. Never jump to 1.04-1.125.
-- Measure the raw headroom before you lock that scale. Tight takes (hair around y 130-190 in a 1080x1920 fit) need 0.72-0.78. From the next batch the camera moves back (about arm's length, 60-80 cm, hair about 15-20% down in the raw), so a looser raw may need less scale-down and can support different, wider layouts. Recalibrate. Do not copy an old scale blindly.
+- **Talking head full frame (2026-12-01):** the original video at scale 1.0, filling the whole 1080x1920 canvas. Never scale him below full frame: no shrinking, borders, black bars, solid or blurred fill, blurred copies, rounded card or feathered edges. Punch-ins ease from 1.0 up to about 1.08-1.15.
+- Measure his hair top on the full-frame shots. If there is no clean gap for the hook between y 300 and his hair, put it under his chin / on the chest.
 - Split: face cam at about 0.78 scale with the eyes around y 1255 under a 960 px panel, or visual panel 0 to 1000 with eyes around y 1380 (face scale at least 1 so the sides stay covered). Moving everything below y 300 costs the split about 200 px; wrap existing mockups in `translateY(170px) scale(0.85)` with `transform-origin: 540px 300px`, then grow the panel and push seam captions and face cam down about 50 px. Check connectors and titles again afterwards, and keep captions at the seam, never on the eyes.
 - Full-screen visuals: plan them for y 300 to 1200 from the start. y 1450 to 1570 was left empty on one pass; use it for a bigger visual or a second label.
 - Hub-and-spoke: hub at y about 725 with radius about 330 so the top tile clears 300 and the bottom tiles clear captions at 1160.

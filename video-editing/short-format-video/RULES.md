@@ -37,13 +37,12 @@ Word-synced captions are defined below. Do not restyle them to match this title,
 
 ## Talking-head framing
 
-On a 1080x1920 canvas, the talking head stays at scale 0.72-0.78 for the whole video, not only the hook. Anchor it to the bottom edge on a solid, plain `#07090a` background.
+**Full frame (2026-12-01).** The camera is framed for 9:16 now, so the raw take is already correct. Use the original video full frame: scale 1.0, filling the whole 1080x1920 canvas, for the whole video.
 
-- **No blur around his talking head, ever (2026-12-01).** No blurred fill, no blurred copies of the video behind or around him, no blurred bars, no blurred or feathered edges. Use clean framing: keep him close to full frame (the looser camera makes this easier), or put the scaled head on a solid plain dark background with a clean edge. Check the hook, CTA and cover frames for it before calling a cut ready.
-
-- Punch-ins stay on that base: ease up to about 0.82-0.90. Never jump to 1.04-1.125. That tight crop puts his hair at the top of the frame and drops the hook or CTA onto his forehead.
+- **Never scale him below full frame.** No shrinking, no borders, no black bars, no solid or blurred fill, no blurred copies of the video, no rounded card, no feathered edges. Check the hook, CTA and cover frames for any border or fill before calling a cut ready.
+- Punch-ins are fine: ease up from 1.0 to about 1.08-1.15. Never below 1.0. Watch that a punch-in does not push his hair toward the hook.
 - Hook, captions and CTA never go on his face, hair, forehead or eyes. The Ghostex hook is the reference: one-line hook just below y 300, with captions (and later the CTA) in the clear space, often in the gap above his hair or under the chin / on the chest.
-- Measure the raw take before you lock the scale. Tight takes (hair around y 130-190 in a 1080x1920 fit, about 6-9% down) need 0.72-0.78 so the hook can sit below y 300. From the next batch the camera moves back (about arm's length, 60-80 cm, hair about 15-20% down in the raw). A looser raw may need less scale-down and can support different, wider layouts. Recalibrate from the measured headroom. Do not copy an old scale blindly.
+- Measure his hair top on the full-frame shots. If there is no clean gap for the hook between y 300 and his hair, put the hook under his chin / on the chest instead. Never shrink him to make room.
 
 ## Burned-in captions
 
@@ -59,7 +58,7 @@ Plain white TikTok-style captions, not a colored karaoke highlight.
 ## No overlay on his face
 
 - **No overlay may cover his face.** This is not only the hook title. CTA cards, "Link in description" plates, offer chips, logos, captions, badges, and any other graphic must stay clear of his hair, forehead, eyes, nose and mouth.
-- Always measure the face and hair on the actual frames of that shot. Stay on the 0.72-0.78 talking-head scale (punch-ins only to about 0.82-0.90) so the old upper band (y 320-560) is usually clear of his hair. If a graphic would still sit on his forehead or eyes, move it below the chin / onto the chest (still inside safe lanes), or scale the head down so there is a clear gap, the same as the hook treatment.
+- Always measure the face and hair on the actual frames of that shot. The talking head is full frame (scale 1.0 or a punch-in above it), so check whether the upper band (y 320-560) is actually clear of his hair. If a graphic would sit on his forehead or eyes, move it below the chin / onto the chest (still inside safe lanes). Never scale the head down to make room.
 - Still never above y 300, still inside 80% width, still clear of the bottom and right rails.
 
 ## Voice

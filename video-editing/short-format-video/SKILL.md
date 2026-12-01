@@ -83,7 +83,7 @@ Reference hook OrcDev likes:
 
 Rules for the hook:
 
-- **Face to camera**, medium-close, on the 0.72-0.78 talking-head scale (see [RULES.md](RULES.md)), eye contact from frame one.
+- **Face to camera**, medium-close, full frame at scale 1.0 (see [RULES.md](RULES.md)), eye contact from frame one.
 - **Captions on** from the first word.
 - Optional **pop-up icons that match the claim** while the line is spoken (for the hook above: Twitch, YouTube, X logos popping in one by one, timed to the words). Keep them at or below y 300. Nothing important above y 300. Icons sit beside or under the title, not wider than the title block.
 - No greeting, no "hey guys", no logo sting, no music intro before the line. The hook is the first frame.
@@ -91,7 +91,7 @@ Rules for the hook:
 - On-screen hook title from frame 0 to about the end of the first spoken sentence (typically 1.5-2.5 s, fully landed at least 1.2 s). Max about 7 words.
 - Keep the title small and calm: 56-68 px (hard cap 72, floor 52 px if needed to stay on one line), Medium or Semibold, sentence case or short Title Case. **Exactly one line.** If it would wrap, shorten the phrase (keep the meaning, no invented facts) or shrink the font slightly. Not Black, not ALL CAPS across the frame, not a full-width bar. Full numbers in [RULES.md](RULES.md).
 - Width: max 864 px (80% of 1080). Side margins at least 108 px, prefer 120 px (x 120-960). Phones crop the left and right; no edge-to-edge text.
-- Placement: one line above his head, just below y 300, never on his face or forehead. Nothing important above y 300. Clear of the bottom about 350 px and the right about 150 px. The default 0.72-0.78 talking-head scale, used for the whole video, is what creates that gap on current tight raws. Measure the raw headroom and recalibrate if the next batch is looser (camera further back, hair about 15-20% down). **No overlay of any kind** (hook, CTA, chips, logos, captions) may cover his face, hair, forehead or eyes. Measure the face on the actual frames of that shot. Punch-ins stay at about 0.82-0.90, never 1.04-1.125; if a graphic would still sit on his forehead, move it or scale the head so it stays clear.
+- Placement: one line above his head, just below y 300, never on his face or forehead. Nothing important above y 300. Clear of the bottom about 350 px and the right about 150 px. The talking head is full frame (scale 1.0, never smaller), so measure the gap between y 300 and his hair; if there is none, put the hook under his chin / on the chest. **No overlay of any kind** (hook, CTA, chips, logos, captions) may cover his face, hair, forehead or eyes. Measure the face on the actual frames of that shot. Punch-ins go from 1.0 up to about 1.08-1.15, never below 1.0; if a graphic would sit on his forehead, move it, never shrink him.
 - Entrance: fade plus a short rise, or fade plus scale 96% to 100%, 8-12 frames, ease-out. No slam, shake or bounce.
 
 ### Beat 2: Post-hook bridge (~2 to ~5 seconds)
@@ -123,7 +123,7 @@ One clear action, spoken **and** on screen:
 
 - Use the exact URL for this video. Never a vague "link in bio" when a URL fits. The edit may still show "Link in bio" / repo URL / site URL as on-screen text; the spoken line prefers the URL.
 - Face to camera again for the close, so the video ends on a person, not a UI.
-- End on his last line with the CTA visible, **never on his face**. Stay on the 0.72-0.78 scale (punch-in at most 0.82-0.90) so the CTA can sit above his hair, just below y 300, or under the chin / on the chest. No long outro, no end card longer than about 1 s. A clean loop back to the hook is a plus.
+- End on his last line with the CTA visible, **never on his face**. He stays full frame (scale 1.0 or a punch-in above it); the CTA sits above his hair just below y 300 when there is a clear gap, otherwise under the chin / on the chest. No long outro, no end card longer than about 1 s. A clean loop back to the hook is a plus.
 - Optional soft second ask only if the platform rewards it ("follow for the next one"). The URL is always the primary CTA.
 
 ## 3. Attention rules for the shot list
@@ -286,11 +286,11 @@ Aspect: 9:16, 1080x1920
 | # | Time | VO line | Camera | Graphics / captions | B-roll | Cut notes |
 |---|------|---------|--------|---------------------|--------|-----------|
 | 1 | 0.0-2.2 | Did you know you can go live on 5 platforms at once for free? | A-roll, face cam A, centre, medium-close, eye contact | Captions on. Compact one-line hook title (56-68 px Semibold, max 864 px wide, above his head, never above y 300, never on his forehead). Twitch, YouTube, X logos pop in on "5 platforms"; `FREE` badge pops on "free" | None | **Hard cut** to face cam B the moment "free" lands |
-| 2 | 2.2-5.0 | You can do this easily with this app. It's called Videorc. | A-roll, face cam B, off-axis 30 degrees, medium-close, still on the 0.72-0.78 talking-head scale | Videorc logo slides in beside head on "Videorc" | None | Whip to screen UI |
+| 2 | 2.2-5.0 | You can do this easily with this app. It's called Videorc. | A-roll, face cam B, off-axis 30 degrees, medium-close, full frame | Videorc logo slides in beside head on "Videorc" | None | Whip to screen UI |
 | 3a | 5.0-11.0 | Add your destinations, Twitch, YouTube, X, whatever you stream on, up to five of them. | B-roll | Destination pills appear on the UI as each platform is named; counter `5 / 5` fills on "up to five" | Screen: Videorc destinations panel, adding each platform | Cut on the fifth pill to B-roll |
 | 3b | 11.0-16.0 | Hit go live once, and you're live everywhere. | B-roll | Captions stay plain white, no color highlight. Five live tiles light up on "everywhere" | Orc at desk, over-the-shoulder, clicks Go Live, then screen recording of stream tiles going live | Cut to face cam A on "everywhere" |
-| 3c | 16.0-24.0 | No watermark, and the free plan actually covers this. | A-roll, face cam A, centre, medium-close, on the 0.72-0.78 base | `NO WATERMARK` strike-through badge; `FREE PLAN` pill on "free plan" (clear of his face) | Optional 1s insert: clean stream output, no watermark corner | Subtle punch-in to about 0.85 on "actually" |
-| 4 | 24.0-30.0 | Go to videorc.com and try it. | A-roll, face cam B, medium-close, still on the 0.72-0.78 scale, small lean toward the lens | CTA: `videorc.com` pill in the gap above his hair, just below y 300, never on his face, visible on the last line | None | End on the last line. No end card longer than ~1s |
+| 3c | 16.0-24.0 | No watermark, and the free plan actually covers this. | A-roll, face cam A, centre, medium-close, full frame | `NO WATERMARK` strike-through badge; `FREE PLAN` pill on "free plan" (clear of his face) | Optional 1s insert: clean stream output, no watermark corner | Subtle punch-in to about 1.08 on "actually" |
+| 4 | 24.0-30.0 | Go to videorc.com and try it. | A-roll, face cam B, medium-close, full frame, small lean toward the lens | CTA: `videorc.com` pill in the gap above his hair, just below y 300, never on his face, visible on the last line | None | End on the last line. No end card longer than ~1s |
 
 ## B-roll
 1. Screen recording, Videorc destinations panel: add Twitch, YouTube, X and two more. Clean 1080x1920 crop or 16:9 letterboxed. Used in 3a.
@@ -332,7 +332,7 @@ videorc, multistream, multistreaming, go live on multiple platforms, stream to t
 The cut is [WORKFLOW.md](WORKFLOW.md). Short version for anyone dispatching an editor:
 
 - Remotion (React), one project per video folder. Headless shell via `npx remotion browser ensure`, not system Chrome.
-- Talking head at scale 0.72-0.78 for the whole video, bottom-anchored on a solid plain dark background with a clean edge. Never any blurred fill, blurred copies, blurred bars or blurred/feathered edges around him. Punch-ins only to about 0.82-0.90, never 1.04-1.125. Measure raw headroom and recalibrate if the next batch is looser.
+- Talking head full frame (scale 1.0, filling the 9:16 canvas) for the whole video. Never shrunk, no borders, bars, solid or blurred fill, blurred copies, rounded card or feathered edges. Punch-ins from 1.0 up to about 1.08-1.15, never below 1.0.
 - Compact one-line hook title from frame 0: 56-68 px Medium/Semibold, max 864 px wide, above his head and never above y 300, never on his forehead, subtle fade-in. Plain white TikTok-style captions (1-3 word chunks, no color highlight), never on his face. Screenshots, animations and logos over explaining parts. SFX at about 20-30% volume (around -12 dB), well under his voice.
 - Export 1080x1920, 30 fps, H.264 High yuv420p, AAC 48 kHz, about -14 LUFS, faststart. Cover PNG 1080x1920.
 - Finished files go to `~/Movies/Short Format Videos/` as `YYYY-MM-DD Topic.mp4` and `YYYY-MM-DD Topic cover.png`. Never leave the only copy in `~/projects`.
@@ -377,8 +377,7 @@ Run this list. Any `no` means the package is not done.
 - [ ] CTA speaks the exact URL and shows it on screen. No end card longer than about 1 s.
 - [ ] Every shot list row has a time, VO line, `A-roll`/`B-roll` mark, camera, graphics, B-roll and cut note.
 - [ ] Captions planned on every beat: plain white TikTok-style, no color highlight, inside the safe area, never on his face.
-- [ ] Talking head stays at scale 0.72-0.78 for the whole cut (punch-ins only to about 0.82-0.90). Hook and CTA sit in the clear space, never on his face.
-- [ ] No blur around his talking head on any frame (no blurred fill, copies, bars or edges): close to full frame, or a solid plain dark background with a clean edge.
+- [ ] Talking head full frame (scale >= 1.0) for the whole cut: no borders, bars, fill, blur or card on any frame. Hook and CTA sit in the clear space, never on his face.
 - [ ] Exactly four titles in order Question / Bold / Hooky / Ragebait, one marked Recommended. Thumbnail/cover text and Framework present.
 - [ ] Description (with default footer), X Post (no hashtags) and comma-separated YouTube Tags present.
 - [ ] Series is `One-off` or `Update`. No "Illegal to Be Free" anywhere.
