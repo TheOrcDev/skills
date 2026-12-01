@@ -3270,6 +3270,74 @@
           "target": "~/.claude/skills/talking-head-intro/SKILL.md"
         }
       ]
+    },
+    {
+      "name": "logo-reveal",
+      "type": "registry:item",
+      "title": "Logo Reveal",
+      "description": "Builds a 16:9 liquid-chrome logo reveal / motion ident in Remotion with one raymarched GLSL shader: liquid exploration, breakup into blobs, gathering into the mark, a resolve on the official logo file, then a word lockup that holds. Template project, synthesised sound and build/check scripts included. Installs to .claude/skills/logo-reveal/ in the target project.",
+      "files": [
+        {
+          "path": "video-editing/logo-reveal/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/logo-reveal/SKILL.md"
+        },
+        {
+          "path": "video-editing/logo-reveal/template/package.json",
+          "type": "registry:file",
+          "target": "~/.claude/skills/logo-reveal/template/package.json"
+        },
+        {
+          "path": "video-editing/logo-reveal/template/remotion.config.ts",
+          "type": "registry:file",
+          "target": "~/.claude/skills/logo-reveal/template/remotion.config.ts"
+        },
+        {
+          "path": "video-editing/logo-reveal/template/scripts/build.mjs",
+          "type": "registry:file",
+          "target": "~/.claude/skills/logo-reveal/template/scripts/build.mjs"
+        },
+        {
+          "path": "video-editing/logo-reveal/template/scripts/sound.mjs",
+          "type": "registry:file",
+          "target": "~/.claude/skills/logo-reveal/template/scripts/sound.mjs"
+        },
+        {
+          "path": "video-editing/logo-reveal/template/scripts/stills.mjs",
+          "type": "registry:file",
+          "target": "~/.claude/skills/logo-reveal/template/scripts/stills.mjs"
+        },
+        {
+          "path": "video-editing/logo-reveal/template/src/LiquidGL.tsx",
+          "type": "registry:file",
+          "target": "~/.claude/skills/logo-reveal/template/src/LiquidGL.tsx"
+        },
+        {
+          "path": "video-editing/logo-reveal/template/src/Reveal.tsx",
+          "type": "registry:file",
+          "target": "~/.claude/skills/logo-reveal/template/src/Reveal.tsx"
+        },
+        {
+          "path": "video-editing/logo-reveal/template/src/index.tsx",
+          "type": "registry:file",
+          "target": "~/.claude/skills/logo-reveal/template/src/index.tsx"
+        },
+        {
+          "path": "video-editing/logo-reveal/template/src/shader.ts",
+          "type": "registry:file",
+          "target": "~/.claude/skills/logo-reveal/template/src/shader.ts"
+        },
+        {
+          "path": "video-editing/logo-reveal/template/src/timeline.ts",
+          "type": "registry:file",
+          "target": "~/.claude/skills/logo-reveal/template/src/timeline.ts"
+        },
+        {
+          "path": "video-editing/logo-reveal/template/tsconfig.json",
+          "type": "registry:file",
+          "target": "~/.claude/skills/logo-reveal/template/tsconfig.json"
+        }
+      ]
     }
   ]
 }
