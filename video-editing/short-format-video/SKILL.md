@@ -332,7 +332,7 @@ videorc, multistream, multistreaming, go live on multiple platforms, stream to t
 The cut is [WORKFLOW.md](WORKFLOW.md). Short version for anyone dispatching an editor:
 
 - Remotion (React), one project per video folder. Headless shell via `npx remotion browser ensure`, not system Chrome.
-- Talking head at scale 0.72-0.78 for the whole video, bottom-anchored and feathered. Punch-ins only to about 0.82-0.90, never 1.04-1.125. Measure raw headroom and recalibrate if the next batch is looser.
+- Talking head at scale 0.72-0.78 for the whole video, bottom-anchored on a solid plain dark background with a clean edge. Never any blurred fill, blurred copies, blurred bars or blurred/feathered edges around him. Punch-ins only to about 0.82-0.90, never 1.04-1.125. Measure raw headroom and recalibrate if the next batch is looser.
 - Compact one-line hook title from frame 0: 56-68 px Medium/Semibold, max 864 px wide, above his head and never above y 300, never on his forehead, subtle fade-in. Plain white TikTok-style captions (1-3 word chunks, no color highlight), never on his face. Screenshots, animations and logos over explaining parts. SFX at about 20-30% volume (around -12 dB), well under his voice.
 - Export 1080x1920, 30 fps, H.264 High yuv420p, AAC 48 kHz, about -14 LUFS, faststart. Cover PNG 1080x1920.
 - Finished files go to `~/Movies/Short Format Videos/` as `YYYY-MM-DD Topic.mp4` and `YYYY-MM-DD Topic cover.png`. Never leave the only copy in `~/projects`.
@@ -378,6 +378,7 @@ Run this list. Any `no` means the package is not done.
 - [ ] Every shot list row has a time, VO line, `A-roll`/`B-roll` mark, camera, graphics, B-roll and cut note.
 - [ ] Captions planned on every beat: plain white TikTok-style, no color highlight, inside the safe area, never on his face.
 - [ ] Talking head stays at scale 0.72-0.78 for the whole cut (punch-ins only to about 0.82-0.90). Hook and CTA sit in the clear space, never on his face.
+- [ ] No blur around his talking head on any frame (no blurred fill, copies, bars or edges): close to full frame, or a solid plain dark background with a clean edge.
 - [ ] Exactly four titles in order Question / Bold / Hooky / Ragebait, one marked Recommended. Thumbnail/cover text and Framework present.
 - [ ] Description (with default footer), X Post (no hashtags) and comma-separated YouTube Tags present.
 - [ ] Series is `One-off` or `Update`. No "Illegal to Be Free" anywhere.

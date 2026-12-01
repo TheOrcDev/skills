@@ -37,7 +37,9 @@ Word-synced captions are defined below. Do not restyle them to match this title,
 
 ## Talking-head framing
 
-On a 1080x1920 canvas, the talking head stays at scale 0.72-0.78 for the whole video, not only the hook. Anchor it to the bottom edge and feather the edges (`mask-image`, about 13% sides and 15% top) into a `#07090a` background so the seam does not show.
+On a 1080x1920 canvas, the talking head stays at scale 0.72-0.78 for the whole video, not only the hook. Anchor it to the bottom edge on a solid, plain `#07090a` background.
+
+- **No blur around his talking head, ever (2026-12-01).** No blurred fill, no blurred copies of the video behind or around him, no blurred bars, no blurred or feathered edges. Use clean framing: keep him close to full frame (the looser camera makes this easier), or put the scaled head on a solid plain dark background with a clean edge. Check the hook, CTA and cover frames for it before calling a cut ready.
 
 - Punch-ins stay on that base: ease up to about 0.82-0.90. Never jump to 1.04-1.125. That tight crop puts his hair at the top of the frame and drops the hook or CTA onto his forehead.
 - Hook, captions and CTA never go on his face, hair, forehead or eyes. The Ghostex hook is the reference: one-line hook just below y 300, with captions (and later the CTA) in the clear space, often in the gap above his hair or under the chin / on the chest.
