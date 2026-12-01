@@ -48,7 +48,7 @@ Notion Shorts DB status: `Idea` -> `Draft` -> `Ready` -> `Filmed` -> `Published`
 ## Coordinator and editor
 
 - **Coordinator** owns the queue and this skill. It does not cut footage. For each filmed Short it starts **one editor agent per video** (house default: Opus high). It collects the cut, prepares posting packaging when he says "post this video", and still waits for his yes.
-- **Editor** works in that video's folder only, follows [WORKFLOW.md](WORKFLOW.md), writes the finished files to `~/Movies/Short Format Videos/`, and writes `out/NOTES.md`. Editors never post.
+- **Editor** works in that video's folder only, follows [WORKFLOW.md](WORKFLOW.md), writes the finished files to the batch's date folder `~/Movies/Short Format Videos/YYYY-MM-DD/`, and writes `out/NOTES.md`. Editors never post.
 - House editing root: `~/projects/short-format-videos`. Coordinator space: Ghostex space named `Short Format Videos`.
 - Do not post, upload or send a file until the operator says yes.
 
@@ -335,7 +335,7 @@ The cut is [WORKFLOW.md](WORKFLOW.md). Short version for anyone dispatching an e
 - Talking head full frame (scale 1.0, filling the 9:16 canvas) for the whole video. Never shrunk, no borders, bars, solid or blurred fill, blurred copies, rounded card or feathered edges. Punch-ins from 1.0 up to about 1.08-1.15, never below 1.0.
 - Compact one-line hook title from frame 0: 56-68 px Medium/Semibold, max 864 px wide, above his head and never above y 300, never on his forehead, subtle fade-in. Plain white TikTok-style captions (1-3 word chunks, no color highlight), never on his face. Screenshots, animations and logos over explaining parts. SFX at about 20-30% volume (around -12 dB), well under his voice.
 - Export 1080x1920, 30 fps, H.264 High yuv420p, AAC 48 kHz, about -14 LUFS, faststart. Cover PNG 1080x1920.
-- Finished files go to `~/Movies/Short Format Videos/` as `YYYY-MM-DD Topic.mp4` and `YYYY-MM-DD Topic cover.png`. Never leave the only copy in `~/projects`.
+- Finished files go to `~/Movies/Short Format Videos/YYYY-MM-DD/` as `Topic.mp4` and `Topic cover.png`. Each editing batch gets its own date folder, `~/Movies/Short Format Videos/YYYY-MM-DD/` (the batch date), and the files inside drop the date prefix. Never write renders to the flat top-level folder (standing rule, 2026-12-01). Never leave the only copy in `~/projects`.
 - "This one too" style thumbnail shots need the real thumbnail from OrcDev before the edit.
 
 ## 8. Default description footer

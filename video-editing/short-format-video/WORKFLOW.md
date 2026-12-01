@@ -30,11 +30,11 @@ This has shown up on the second-to-last-recorded short take in a batch. Workarou
 One finished vertical video per folder, saved to:
 
 ```
-~/Movies/Short Format Videos/YYYY-MM-DD <Topic>.mp4
-~/Movies/Short Format Videos/YYYY-MM-DD <Topic> cover.png
+~/Movies/Short Format Videos/YYYY-MM-DD/<Topic>.mp4
+~/Movies/Short Format Videos/YYYY-MM-DD/<Topic> cover.png
 ```
 
-Never leave the only copy in `~/projects`. Editors write straight to that Movies folder.
+Each editing batch gets its own date folder named by the batch date; the files inside drop the date prefix. Never write renders to the flat top-level `~/Movies/Short Format Videos/` folder (standing rule, 2026-12-01). Never leave the only copy in `~/projects`. Editors write straight to that date folder.
 
 - Video: 1080x1920, 30 fps, H.264 High yuv420p, AAC 48 kHz, loudness about -14 LUFS, faststart.
 - Cover: 1080x1920 PNG, a frame with the same compact hook title as the open, usable as the Reel/TikTok/YouTube Short cover.
@@ -184,5 +184,5 @@ After x264, min/max luma is useless (ringing around stroked text gives 0/255). C
 - Confirm SFX stems (or confirm there are no SFX).
 - Confirm spelling of every on-screen product name.
 - Write `out/NOTES.md`.
-- Copy the mp4 and cover PNG to `~/Movies/Short Format Videos/` as `YYYY-MM-DD <Topic>.mp4` and `YYYY-MM-DD <Topic> cover.png`.
+- Copy the mp4 and cover PNG to `~/Movies/Short Format Videos/YYYY-MM-DD/` as `<Topic>.mp4` and `<Topic> cover.png`. Each editing batch gets its own date folder, `~/Movies/Short Format Videos/YYYY-MM-DD/` (the batch date), and the files inside drop the date prefix. Never write renders to the flat top-level folder (standing rule, 2026-12-01).
 - Stop. Do not post.
