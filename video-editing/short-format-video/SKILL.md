@@ -89,9 +89,9 @@ Rules for the hook:
 - No greeting, no "hey guys", no logo sting, no music intro before the line. The hook is the first frame.
 - Roughly a dozen words, one breath. Read it aloud: if it takes more than about 2 seconds at a natural pace, cut words until it does.
 - On-screen hook title from frame 0 to about the end of the first spoken sentence (typically 1.5-2.5 s, fully landed at least 1.2 s). Max about 7 words.
-- Keep the title small and calm: 56-68 px (hard cap 72, floor 52 px if needed to stay on one line), Medium or Semibold, sentence case or short Title Case. **Exactly one line.** If it would wrap, shorten the phrase (keep the meaning, no invented facts) or shrink the font slightly. Not Black, not ALL CAPS across the frame, not a full-width bar. Full numbers in [RULES.md](RULES.md).
+- Keep the title small and calm: 56-68 px (hard cap 72; go smaller only if that is what keeps it on one line above his head), Medium or Semibold, sentence case or short Title Case. **Exactly one line.** If it would wrap, shorten the phrase (keep the meaning, no invented facts) or shrink the font slightly. Not Black, not ALL CAPS across the frame, not a full-width bar. Full numbers in [RULES.md](RULES.md).
 - Width: max 864 px (80% of 1080). Side margins at least 108 px, prefer 120 px (x 120-960). Phones crop the left and right; no edge-to-edge text.
-- Placement: one line above his head, just below y 300, never on his face or forehead. Nothing important above y 300. Clear of the bottom about 350 px and the right about 150 px. The talking head is full frame (scale 1.0, never smaller), so measure the gap between y 300 and his hair; if there is none, put the hook under his chin / on the chest. **No overlay of any kind** (hook, CTA, chips, logos, captions) may cover his face, hair, forehead or eyes. Measure the face on the actual frames of that shot. Punch-ins go from 1.0 up to about 1.08-1.15, never below 1.0; if a graphic would sit on his forehead, move it, never shrink him.
+- Placement: one line above his head, just below y 300, never on his face or forehead. Nothing important above y 300. Clear of the bottom about 350 px and the right about 150 px. The talking head is full frame (scale 1.0, never smaller), so measure the gap between y 300 and his hair. **The hook never goes below his face**: if the gap is tight, shorten the words or the font, and keep the hook frames at scale 1.0. **No overlay of any kind** (hook, CTA, chips, logos, captions) may cover his face, hair, forehead or eyes. Measure the face on the actual frames of that shot. Punch-ins go from 1.0 up to about 1.08-1.15, never below 1.0; if a graphic would sit on his forehead, move it, never shrink him.
 - Entrance: fade plus a short rise, or fade plus scale 96% to 100%, 8-12 frames, ease-out. No slam, shake or bounce.
 
 ### Beat 2: Post-hook bridge (~2 to ~5 seconds)
@@ -370,7 +370,7 @@ Every about 60 days, lightly remix (zoom, mirror, crop or new hook), Instagram t
 Run this list. Any `no` means the package is not done.
 
 - [ ] First spoken word is the hook. Nothing before it.
-- [ ] Hook reads aloud in about 2 seconds, face to camera, captions on, graphics match the claim. On-screen hook title is one short line, 56-68 px, max 80% width, above his head, never above y 300, and never on his face or forehead.
+- [ ] Hook reads aloud in about 2 seconds, face to camera, captions on, graphics match the claim. On-screen hook title is one short line, 56-68 px, max 80% width, above his head in the headroom, centered on x 540, never above y 300, never on his face or forehead, and never below his face (shorten the words or font instead).
 - [ ] Hard cut or angle change immediately after the hook sentence, written in the cut notes.
 - [ ] Bridge names the product within 5 seconds. Tool is on screen in the first seconds.
 - [ ] Value beats are two to four verified proof points (or one clear point / 3-5 features), each visible on screen when spoken.
