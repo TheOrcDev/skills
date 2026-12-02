@@ -89,9 +89,10 @@ Rules for the hook:
 - No greeting, no "hey guys", no logo sting, no music intro before the line. The hook is the first frame.
 - Roughly a dozen words, one breath. Read it aloud: if it takes more than about 2 seconds at a natural pace, cut words until it does.
 - On-screen hook title from frame 0 to about the end of the first spoken sentence (typically 1.5-2.5 s, fully landed at least 1.2 s). Max about 7 words.
+- The title hook must never repeat what he says on camera. It adds a complementary angle or context that his words do not. Examples: he says "Ergo", so the hook is "Amazon dropped its AI model"; on a Laravel Short, the hook is "Goodbye Elephants" with the PHP elephant logo. A logo or icon next to the hook is encouraged when it fits.
 - Keep the title small and calm: 56-68 px (hard cap 72; go smaller only if that is what keeps it on one line above his head), Medium or Semibold, sentence case or short Title Case. **Exactly one line.** If it would wrap, shorten the phrase (keep the meaning, no invented facts) or shrink the font slightly. Not Black, not ALL CAPS across the frame, not a full-width bar. Full numbers in [RULES.md](RULES.md).
 - Width: max 864 px (80% of 1080). Side margins at least 108 px, prefer 120 px (x 120-960). Phones crop the left and right; no edge-to-edge text.
-- Placement: one line above his head, just below y 300, never on his face or forehead. Nothing important above y 300. Clear of the bottom about 350 px and the right about 150 px. The talking head is full frame (scale 1.0, never smaller), so measure the gap between y 300 and his hair. **The hook never goes below his face**: if the gap is tight, shorten the words or the font, and if that is not enough, use a top-anchored punch-in (ideally 1.20 or less) during the hook. **No overlay of any kind** (hook, CTA, chips, logos, captions) may cover his face, hair, forehead or eyes. Measure the face on the actual frames of that shot. Punch-ins go from 1.0 up to about 1.08-1.15, never below 1.0; if a graphic would sit on his forehead, move it, never shrink him.
+- Placement: one line above his head, just below y 300, never on his face or forehead. Nothing important above y 300. Clear of the bottom about 350 px and the right about 150 px. The talking head is full frame (scale 1.0, never smaller), so measure the gap between y 300 and his hair. **The hook never goes below his face**: if the gap is tight, shorten the words or the font. The hook starts unzoomed at scale 1.0; do not punch in during the hook, including a top-anchored punch-in. **No overlay of any kind** (hook, CTA, chips, logos, captions) may cover his face, hair, forehead or eyes. Measure the face on the actual frames of that shot. Punch-ins go from 1.0 up to about 1.08-1.15, never below 1.0; if a graphic would sit on his forehead, move it, never shrink him.
 - Entrance: fade plus a short rise, or fade plus scale 96% to 100%, 8-12 frames, ease-out. No slam, shake or bounce.
 
 ### Beat 2: Post-hook bridge (~2 to ~5 seconds)
@@ -133,7 +134,7 @@ These are mandatory. Every one of them must be visible in the shot list.
 - **Hard cut or angle change right after the hook sentence.** The first sentence is one shot. The moment it ends, cut to a different angle, framing, or B-roll. This is the single biggest retention move on TikTok and Reels. Document it explicitly in the cut notes of Beat 1 to Beat 2.
 - **Document every angle change.** No two consecutive beats share the exact same camera setup without a reason written in the cut notes. Typical rotation: face cam A (centre, medium-close), face cam B (off-axis or punch-in), screen UI, B-roll.
 - **Captions on every beat.** Plain white TikTok-style: 1-3 word chunks or one short line, all white bold sans with a subtle dark stroke and shadow, no colored highlight, kept inside the safe area and never on his face. State the caption style once at the top of the shot list. Safe area on 1080x1920: nothing important above y 300 (TikTok/Reels cover the top about 250 px), clear of the bottom about 350 px and the right about 150 px. Full-head captions follow the Ghostex hook layout (in the gap above his hair during the open, later under the chin or on the chest); split-layout captions sit at the seam, not on the eyes.
-- **Graphics match the spoken line.** If he says "Twitch, YouTube and X", those three logos appear on those three words. If he says "five destinations", five destination pills appear. If he says "free", a `FREE` badge appears. Nothing on screen that the audio does not mention, and nothing mentioned that the screen does not show.
+- **Graphics match the spoken line.** If he says "Twitch, YouTube and X", those three logos appear on those three words. If he says "five destinations", five destination pills appear. If he says "free", a `FREE` badge appears. Nothing on screen that the audio does not mention, and nothing mentioned that the screen does not show. The on-screen hook title is the exception: it must not repeat the spoken line (see the hook rules above).
 - **B-roll where it helps.** Use it to break up talking-head time, to cover a jump cut, or to make an abstract line concrete. B-roll ideas that fit OrcDev's channel:
   - Orc at the computer, typing, clicking go-live
   - Orc on the phone talking, walking, outdoors
@@ -332,7 +333,7 @@ videorc, multistream, multistreaming, go live on multiple platforms, stream to t
 The cut is [WORKFLOW.md](WORKFLOW.md). Short version for anyone dispatching an editor:
 
 - Remotion (React), one project per video folder. Headless shell via `npx remotion browser ensure`, not system Chrome.
-- Talking head full frame (scale 1.0, filling the 9:16 canvas) for the whole video. Never shrunk, no borders, bars, solid or blurred fill, blurred copies, rounded card or feathered edges. Punch-ins from 1.0 up to about 1.08-1.15, never below 1.0.
+- Talking head full frame (scale 1.0, filling the 9:16 canvas) for the whole video. Never shrunk, no borders, bars, solid or blurred fill, blurred copies, rounded card or feathered edges. Start unzoomed at scale 1.0 and punch in later, in the second part (for example when he says "Here's what's in it" or starts listing features). Never start zoomed and then pull back. Punch-ins after that open go from 1.0 up to about 1.08-1.15, never below 1.0.
 - Compact one-line hook title from frame 0: 56-68 px Medium/Semibold, max 864 px wide, above his head and never above y 300, never on his forehead, subtle fade-in. Plain white TikTok-style captions (1-3 word chunks, no color highlight), never on his face. Screenshots, animations and logos over explaining parts. SFX at about 20-30% volume (around -12 dB), well under his voice.
 - Export 1080x1920, 30 fps, H.264 High yuv420p, AAC 48 kHz, about -14 LUFS, faststart. Cover PNG 1080x1920.
 - Finished files go to `~/Movies/Short Format Videos/YYYY-MM-DD/` as `Topic.mp4` and `Topic cover.png`. Each editing batch gets its own date folder, `~/Movies/Short Format Videos/YYYY-MM-DD/` (the batch date), and the files inside drop the date prefix. Never write renders to the flat top-level folder (standing rule, 2026-12-01). Never leave the only copy in `~/projects`.
@@ -370,18 +371,19 @@ Every about 60 days, lightly remix (zoom, mirror, crop or new hook), Instagram t
 Run this list. Any `no` means the package is not done.
 
 - [ ] First spoken word is the hook. Nothing before it.
-- [ ] Hook reads aloud in about 2 seconds, face to camera, captions on, graphics match the claim. On-screen hook title is one short line, 56-68 px, max 80% width, above his head in the headroom, centered on x 540, never above y 300, never on his face or forehead, and never below his face (shorten the words or font instead).
+- [ ] Hook reads aloud in about 2 seconds, face to camera, captions on, graphics match the claim. On-screen hook title is one short line, 56-68 px, max 80% width, above his head in the headroom, centered on x 540, never above y 300, never on his face or forehead, and never below his face (shorten the words or font instead). The title hook does not repeat the spoken line; it adds a complementary angle.
 - [ ] Hard cut or angle change immediately after the hook sentence, written in the cut notes.
 - [ ] Bridge names the product within 5 seconds. Tool is on screen in the first seconds.
 - [ ] Value beats are two to four verified proof points (or one clear point / 3-5 features), each visible on screen when spoken.
 - [ ] CTA speaks the exact URL and shows it on screen. No end card longer than about 1 s.
 - [ ] Every shot list row has a time, VO line, `A-roll`/`B-roll` mark, camera, graphics, B-roll and cut note.
 - [ ] Captions planned on every beat: plain white TikTok-style, no color highlight, inside the safe area, never on his face.
-- [ ] Talking head full frame (scale >= 1.0) for the whole cut: no borders, bars, fill, blur or card on any frame. Hook and CTA sit in the clear space, never on his face.
+- [ ] Talking head full frame (scale >= 1.0) for the whole cut: no borders, bars, fill, blur or card on any frame. Starts unzoomed at scale 1.0 and punches in later; never starts zoomed then pulls back. Hook and CTA sit in the clear space, never on his face.
 - [ ] Exactly four titles in order Question / Bold / Hooky / Ragebait, one marked Recommended. Thumbnail/cover text and Framework present.
 - [ ] Description (with default footer), X Post (no hashtags) and comma-separated YouTube Tags present.
 - [ ] Series is `One-off` or `Update`. No "Illegal to Be Free" anywhere.
 - [ ] Every claim is true today. Videorc multi-stream says five. No Premium feature called free.
 - [ ] Word count fits the target length at 2.5 to 3 words per second. Target is 30-40s (range 15-50s).
 - [ ] No em dashes. The banned word from [RULES.md](RULES.md) does not appear.
+- [ ] No "not sponsored" text unless the brief explicitly asks for it. Neon mentions use a Neon logo, not disclosure text.
 - [ ] Status Draft in Notion. Report: Notion link, recommended title, corrections, `[VERIFY]` items.
