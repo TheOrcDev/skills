@@ -71,13 +71,14 @@ Install the others the same way, and keep them side by side: they link to each o
 
 ## 🖍️ Video editing
 
-Skills for scripting, cutting, posting and editing video content live in [`video-editing/`](video-editing/README.md). Short format, board overlays and talking-head intro overlays are here now; long format and other video skills will land in the same directory as they are written.
+Skills for scripting, cutting, posting and editing video content live in [`video-editing/`](video-editing/README.md). Short format, Longs, board overlays and talking-head intro overlays live here; other video skills will land in the same directory as they are written.
 
 | Skill | Purpose |
 |---|---|
 | [short-format-video](video-editing/short-format-video/SKILL.md) | Shorts, Reels and TikTok end to end: voice, script package, shot list, Remotion edit, posting and 60-day repost |
 | [excalidraw-drawing](video-editing/excalidraw-drawing/SKILL.md) | Excalidraw-style diagram drawn onto the on-screen board as you explain it |
 | [talking-head-intro](video-editing/talking-head-intro/SKILL.md) | Explainer overlays on a recorded talking-head hook or intro, timed to each spoken line |
+| [long-format-video](video-editing/long-format-video/SKILL.md) | Full YouTube Longs: Videorc ingest, tight talking-head pacing, intro and board overlays, 4K render on Warchief, frame QA, delivery to the Mac |
 
 ### `short-format-video` - Shorts from script through post
 
@@ -122,6 +123,20 @@ npx shadcn@latest add TheOrcDev/skills/talking-head-intro
 ```
 
 Call it with `/talking-head-intro`, "add intro overlays", or "edit this intro."
+
+### `long-format-video` - full YouTube Longs
+
+Cuts a Long from Videorc recordings through a verified 4K final. Work happens on Warchief: clip ingest and merge, a tight talking-head and intro pacing pass, intro overlays, Excalidraw boards, then frame QA and a copy back to the Mac. His identity in UI mockups is the official @orcdev avatar, not a text label. Visuals never drop out during a pause. Packaging is five title variations, with the thumbnail through orcanva. Nobody posts without an explicit yes.
+
+```bash
+npx skills add TheOrcDev/skills --full-depth --skill long-format-video
+```
+
+```bash
+npx shadcn@latest add TheOrcDev/skills/long-format-video
+```
+
+Call it with `/long-format-video`, "edit this Long", "tighten the talking-head pauses", or "cut this YouTube video."
 
 ## 🪓 The Horde
 
