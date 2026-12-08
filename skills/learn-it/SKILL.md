@@ -1,0 +1,115 @@
+---
+name: learn-it
+description: Learning loop for any topic, doc, library, codebase, article or concept, grounded in the learner's own work. Builds a small reusable learner profile, says why the topic matters to their current projects, turns it into ordered questions with a concept map (Mermaid or a self-contained HTML page), then answers them one by one with explain-back checks, looping back when new questions appear. Use when the user says "learn-it", "teach me X", "help me learn X", "help me understand X", "walk me through this doc/repo", "I'm confused by X", or invokes /learn-it.
+---
+
+# Learn It
+
+Teach a topic through the learner's own work, in three cycles: **why it matters to you → the questions worth answering, mapped → answers, checked**. Repeat cycles 2–3 until the questions that matter are answered.
+
+Reading more is not learning. If the material feels smooth and there is nothing to ask, the learner is not connecting it to anything yet. The loop forces that connection: tie the topic to their work, turn the friction into questions, answer those.
+
+## 0. Pin the material
+
+Name what is being learned and where it lives: a URL, a doc, a file, a repo path, a library, or just a concept. Read it (or the parts that matter) before teaching. If the source is missing and it matters, ask for it. Never teach from a guess you could check.
+
+## 1. How does this help me with the work I'm doing?
+
+**Gather learner context before teaching anything.** Use what already exists, in this order:
+
+1. The learner profile at `~/.learn-it/profile.md` (format below).
+2. The agent's own memory, and `CLAUDE.md` / `AGENTS.md` (global and project).
+3. The current repo: README, manifest (`package.json`, `Cargo.toml`, `pyproject.toml`, ...), recent `git log`, open work.
+4. This conversation.
+
+Then ask **1–3 short questions, only for what is still missing.** The one that matters most: *"What do you want to do with this?"* Skip questions the context already answers.
+
+**Output: Why this matters to you** — 3–5 concrete bullets tied to their real projects, not generic benefits:
+
+- Where it plugs into their work (name the project, file or workflow).
+- What it replaces or overlaps with in their current stack, and how it compares.
+- What it unlocks, and what it costs (time, complexity, migration).
+- What they already know that transfers.
+
+If it honestly does not help their work right now, say so and ask whether to continue anyway.
+
+## 2. Turn it into questions and map them
+
+**List the questions that, once answered, remove the confusion.** Pull them from the gaps between the material and the learner's work: how does it compare to what I use, how does it fit my workflow, how do I implement it, what are the catches, what does it cost, what does a real example look like.
+
+- **Order them** foundations → mechanics → applying it in their work → trade-offs and edge cases. A question never depends on a later one.
+- **5–12 core questions.** Park the rest under **Later** — interesting, but not needed for their goal.
+- **Ask the learner to add their own:** "Anything you're confused about that isn't here?" Their questions outrank yours.
+
+**Visualise it.** One map of the topic: key concepts as nodes, each question attached to the concepts it explains, and the learner's project as a highlighted node where the topic touches it. At most ~15 nodes.
+
+- **Default (works everywhere):** a Mermaid `flowchart` in a code block.
+- **If the host can render richer surfaces** (artifacts, live pages, a canvas): a self-contained HTML page with the map (inline SVG, or Mermaid from a pinned CDN version), the question list with status, and the why-it-matters bullets. Update it as the loop moves.
+
+```mermaid
+flowchart LR
+  you[["Your project: checkout API"]]:::you
+  A[Core concept] --> B[Mechanism]
+  B --> C[Integration point]
+  C --> you
+  Q1(["Q1 What problem does it solve?"]) -.-> A
+  Q4(["Q4 Where does it go in my code?"]) -.-> C
+  classDef you fill:#fde68a,stroke:#b45309
+```
+
+## 3. Answer the questions
+
+One question at a time, in order. For each:
+
+1. **Learner first.** Ask them to answer or guess in a line ("a guess is fine"). Skip this for pure facts they could not know (an API name, a version number) or when they say "just tell me".
+2. **Answer it.** Short, grounded in the source (cite the doc section or `file:line`), tied to their project with a concrete example from their own code or workflow. Correct their guess directly; say what they got right.
+3. **Check it** on the questions that matter most: have them explain it back in their own words, or apply it ("in your repo, where would this go?").
+4. **Mark it:** ✅ got it · 🟡 shaky (note the gap) · ❓ raised a new question. Update the map.
+
+**New questions loop back to cycle 2:** add them, re-order, park what is off-goal. If the list keeps growing, finish the core first.
+
+Pace to the learner: "skip", "go deeper", "just tell me" (drop the checks) and "stop" are always honoured. Do not lecture past the question asked.
+
+## Stop when
+
+- Every core question is ✅, or
+- What is left does not change what they will do in their work, or
+- The learner stops.
+
+## Recap
+
+End with:
+
+- **What you can now do in your work** — 3–5 concrete actions in their projects.
+- **Gaps** — each 🟡 with one next step to close it.
+- **Later** — the parked questions.
+- **First move** — one small real task to apply it now (a file to change, a command to run).
+
+## What to save
+
+**Learner profile** — `~/.learn-it/profile.md`, reused by every run. Create it on the first run and update it at the end of each run. Keep it under ~25 lines; work context only, never secrets or private details. Tell the learner what you saved; they can edit or delete it.
+
+```markdown
+# Learner profile
+Updated: YYYY-MM-DD
+- Role:
+- Level: (by area, e.g. "senior TypeScript, new to Rust")
+- Stack:
+- Current projects: (name: one line, local path if any)
+- Goals right now:
+- Already knows (transfers well):
+- Prefers: (examples first or theory first, depth, visuals)
+- Learned with learn-it: (topic, date, one-line takeaway)
+```
+
+**Topic notes** — `~/.learn-it/topics/<slug>.md` (plus `<slug>.html` if you made a page): the source, why it matters, the question list with status, the Mermaid map, gaps and Later. A rerun on the same topic resumes from here.
+
+Do not write into the repo being learned unless the learner asks.
+
+## Rules
+
+- Context before content: never start teaching before cycle 1 is done.
+- Their work is the anchor: every answer points back to a real project, file or task.
+- Questions are the unit: no answer without a question on the list.
+- Learner answers first where it fits; checks on what matters, not on every line.
+- Verify against the source; if unsure, read it or say you are unsure. Never invent an API, a flag or a number.

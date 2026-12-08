@@ -289,6 +289,24 @@ npx shadcn@latest add TheOrcDev/skills/cozy-image
 
 Call it with `/cozy-image`, "make me an image of...", or just ask for an image, icon or sprite sheet.
 
+### `learn-it` - learn anything through your own work
+
+A learning loop for any topic, doc, library, codebase or concept, in three cycles. First, **why this matters to you**: it reads your learner profile, memory, `CLAUDE.md`/`AGENTS.md` and current repo, asks only what is missing, and ties the topic to your real projects. Then it turns the material into the **questions worth answering**, ordered from foundations to your work, and maps them (Mermaid anywhere, a live page where the agent has one). Last, it **answers them one by one**: you guess first, it answers from the source with examples from your code, checks you can explain it back, and loops when new questions show up. Ends with what you can now do in your work and one first move.
+
+Install for Codex, Claude Code, Cursor, and other supported agents:
+
+```bash
+npx skills add TheOrcDev/skills --skill learn-it
+```
+
+Install into Claude Code through the shadcn registry:
+
+```bash
+npx shadcn@latest add TheOrcDev/skills/learn-it
+```
+
+Call it with `/learn-it`, "teach me X", or "help me understand this doc."
+
 ---
 
 **Lok'tar Ogar!** 🪓

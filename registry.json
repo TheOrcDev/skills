@@ -445,6 +445,19 @@
       ]
     },
     {
+      "name": "learn-it",
+      "type": "registry:item",
+      "title": "Learn It",
+      "description": "Learning loop for any topic, doc, library, codebase or concept, grounded in the learner's own work: why it matters to your projects, the questions worth answering mapped as a diagram, then answers with explain-back checks, looping until the core questions are answered. Keeps a small reusable learner profile. Installs to .claude/skills/learn-it/SKILL.md in the target project.",
+      "files": [
+        {
+          "path": "skills/learn-it/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/learn-it/SKILL.md"
+        }
+      ]
+    },
+    {
       "name": "voice-cast",
       "type": "registry:item",
       "title": "Voice Cast",
