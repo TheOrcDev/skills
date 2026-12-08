@@ -1,6 +1,6 @@
 ---
 name: learn-it
-description: Learning loop for any topic, doc, library, codebase, article or concept, grounded in the learner's own work. Builds a small reusable learner profile, says why the topic matters to their current projects, turns it into ordered questions with a concept map (Mermaid or a self-contained HTML page), then answers them one by one with explain-back checks, looping back when new questions appear. Use when the user says "learn-it", "teach me X", "help me learn X", "help me understand X", "walk me through this doc/repo", "I'm confused by X", or invokes /learn-it.
+description: Learning loop for any topic, doc, library, codebase, article or concept, grounded in the learner's own work. Builds a small reusable learner profile, says why the topic matters to their current projects, turns it into ordered questions with a concept map (Mermaid or a self-contained HTML page), then answers them one by one with explain-back checks, looping back when new questions appear. Use when the user wants to study a topic, doc, library or repo and says "learn it", "learn-it", "teach me X", "help me learn X", "walk me through this doc/repo", or invokes /learn-it. Do not trigger for quick lookups, error explanations, or one-off debugging questions.
 ---
 
 # Learn It
@@ -12,6 +12,8 @@ Reading more is not learning. If the material feels smooth and there is nothing 
 ## 0. Pin the material
 
 Name what is being learned and where it lives: a URL, a doc, a file, a repo path, a library, or just a concept. Read it (or the parts that matter) before teaching. If the source is missing and it matters, ask for it. Never teach from a guess you could check.
+
+Give the topic a short kebab-case slug. If `~/.learn-it/topics/<slug>.md` already exists, read it and ask whether to resume from the open questions or start fresh.
 
 ## 1. How does this help me with the work I'm doing?
 
@@ -44,7 +46,7 @@ If it honestly does not help their work right now, say so and ask whether to con
 **Visualise it.** One map of the topic: key concepts as nodes, each question attached to the concepts it explains, and the learner's project as a highlighted node where the topic touches it. At most ~15 nodes.
 
 - **Default (works everywhere):** a Mermaid `flowchart` in a code block.
-- **If the host can render richer surfaces** (artifacts, live pages, a canvas): a self-contained HTML page with the map (inline SVG, or Mermaid from a pinned CDN version), the question list with status, and the why-it-matters bullets. Update it as the loop moves.
+- **If the host can render richer surfaces** (artifacts, live pages, a canvas): a self-contained HTML page with the map as inline SVG (Mermaid from a pinned CDN version only where the page may load from the network), the question list with status, and the why-it-matters bullets. Update it in place as the loop moves.
 
 ```mermaid
 flowchart LR
@@ -54,17 +56,17 @@ flowchart LR
   C --> you
   Q1(["Q1 What problem does it solve?"]) -.-> A
   Q4(["Q4 Where does it go in my code?"]) -.-> C
-  classDef you fill:#fde68a,stroke:#b45309
+  classDef you fill:#fde68a,stroke:#b45309,color:#1c1917
 ```
 
 ## 3. Answer the questions
 
 One question at a time, in order. For each:
 
-1. **Learner first.** Ask them to answer or guess in a line ("a guess is fine"). Skip this for pure facts they could not know (an API name, a version number) or when they say "just tell me".
+1. **Learner first.** Ask them to answer or guess in a line ("a guess is fine"), then **stop and wait for their reply** — never put the question and its answer in the same message. Skip this for pure facts they could not know (an API name, a version number) or when they say "just tell me".
 2. **Answer it.** Short, grounded in the source (cite the doc section or `file:line`), tied to their project with a concrete example from their own code or workflow. Correct their guess directly; say what they got right.
-3. **Check it** on the questions that matter most: have them explain it back in their own words, or apply it ("in your repo, where would this go?").
-4. **Mark it:** ✅ got it · 🟡 shaky (note the gap) · ❓ raised a new question. Update the map.
+3. **Check it** only where it pays: the 2–4 pivotal questions, or when their guess missed. Have them explain it back or apply it ("in your repo, where would this go?"). If their guess already showed understanding, skip the check.
+4. **Mark it:** ✅ got it · 🟡 shaky (note the gap) · ❓ raised a new question. On an HTML page, update the map in place. In chat, show a one-line marker (`Q2/7 ✅`) and redraw the Mermaid map only when the question list changes or at the recap.
 
 **New questions loop back to cycle 2:** add them, re-order, park what is off-goal. If the list keeps growing, finish the core first.
 
@@ -87,7 +89,7 @@ End with:
 
 ## What to save
 
-**Learner profile** — `~/.learn-it/profile.md`, reused by every run. Create it on the first run and update it at the end of each run. Keep it under ~25 lines; work context only, never secrets or private details. Tell the learner what you saved; they can edit or delete it.
+**Learner profile** — `~/.learn-it/profile.md`, reused by every run. Create it on the first run and update it at the end of each run. Keep it under ~25 lines: keep the last ~5 "Learned" entries and fold older ones into "Already knows". Tell the learner what you saved; they can edit or delete it.
 
 ```markdown
 # Learner profile
@@ -104,7 +106,9 @@ Updated: YYYY-MM-DD
 
 **Topic notes** — `~/.learn-it/topics/<slug>.md` (plus `<slug>.html` if you made a page): the source, why it matters, the question list with status, the Mermaid map, gaps and Later. A rerun on the same topic resumes from here.
 
-Do not write into the repo being learned unless the learner asks.
+Everything under `~/.learn-it/` holds work context only: never secrets, credentials, tokens, private URLs or personal details, including in code examples.
+
+If `~/.learn-it/` is not writable (sandboxed host) or the learner prefers no files, keep the profile and notes in the chat instead. Never fall back to writing inside the repo being learned, unless the learner asks.
 
 ## Rules
 
