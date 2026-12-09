@@ -1,11 +1,11 @@
 ---
 name: learn-it
-description: Learning loop for any topic, doc, library, codebase, article or concept, grounded in the learner's own work. Builds a small reusable learner profile, says why the topic matters to their current projects, turns it into ordered questions with a concept map (Mermaid or a self-contained HTML page), then answers them one by one with explain-back checks, looping back when new questions appear. Use when the user wants to study a topic, doc, library or repo and says "learn it", "learn-it", "teach me X", "help me learn X", "walk me through this doc/repo", or invokes /learn-it. Do not trigger for quick lookups, error explanations, or one-off debugging questions.
+description: Learning loop for any topic, doc, library, codebase, article or concept, grounded in the learner's own work. Builds a small reusable learner profile, says why the topic matters to their current projects, turns it into ordered questions and visualizes it (Mermaid or a self-contained HTML page), then answers them one by one with explain-back checks, looping back when new questions appear. Use when the user wants to study a topic, doc, library or repo and says "learn it", "learn-it", "teach me X", "help me learn X", "walk me through this doc/repo", or invokes /learn-it. Do not trigger for quick lookups, error explanations, or one-off debugging questions.
 ---
 
 # Learn It
 
-Teach a topic through the learner's own work, in three cycles: **why it matters to you → the questions worth answering, mapped → answers, checked**. Repeat cycles 2–3 until the questions that matter are answered.
+Teach a topic through the learner's own work, in three cycles: **why it matters to you → questions + visualize → answers, checked**. Repeat cycles 2–3 until the questions that matter are answered.
 
 Reading more is not learning. If the material feels smooth and there is nothing to ask, the learner is not connecting it to anything yet. The loop forces that connection: tie the topic to their work, turn the friction into questions, answer those.
 
@@ -35,7 +35,7 @@ Then ask **1–3 short questions, only for what is still missing.** The one that
 
 If it honestly does not help their work right now, say so and ask whether to continue anyway.
 
-## 2. Turn it into questions and map them
+## 2. Turn it into questions and visualize it
 
 **List the questions that, once answered, remove the confusion.** Pull them from the gaps between the material and the learner's work: how does it compare to what I use, how does it fit my workflow, how do I implement it, what are the catches, what does it cost, what does a real example look like.
 
@@ -43,10 +43,10 @@ If it honestly does not help their work right now, say so and ask whether to con
 - **5–12 core questions.** Park the rest under **Later** — interesting, but not needed for their goal.
 - **Ask the learner to add their own:** "Anything you're confused about that isn't here?" Their questions outrank yours.
 
-**Visualise it.** One map of the topic: key concepts as nodes, each question attached to the concepts it explains, and the learner's project as a highlighted node where the topic touches it. At most ~15 nodes.
+**Visualize it.** Pick the kind of visual that shows the topic best — a diagram, a flow, a comparison, a timeline, a chart, a sketch of the learner's own system, or a concept/question map. Highlight where the learner's project connects, and keep it readable (at most ~15 nodes for a diagram).
 
-- **Default (works everywhere):** a Mermaid `flowchart` in a code block.
-- **If the host can render richer surfaces** (artifacts, live pages, a canvas): a self-contained HTML page with the map as inline SVG (Mermaid from a pinned CDN version only where the page may load from the network), the question list with status, and the why-it-matters bullets. Update it in place as the loop moves.
+- **Default (works everywhere):** a Mermaid diagram (`flowchart`, `sequenceDiagram`, `stateDiagram`, `timeline`, etc.) in a code block.
+- **If the host can render richer surfaces** (artifacts, live pages, a canvas): a self-contained HTML page or artifact with the visual as inline SVG (Mermaid from a pinned CDN version only where the page may load from the network), the question list with status, and the why-it-matters bullets. Update it in place as the loop moves.
 
 ```mermaid
 flowchart LR
@@ -66,7 +66,7 @@ One question at a time, in order. For each:
 1. **Learner first.** Ask them to answer or guess in a line ("a guess is fine"), then **stop and wait for their reply** — never put the question and its answer in the same message. Skip this for pure facts they could not know (an API name, a version number) or when they say "just tell me".
 2. **Answer it.** Short, grounded in the source (cite the doc section or `file:line`), tied to their project with a concrete example from their own code or workflow. Correct their guess directly; say what they got right.
 3. **Check it** only where it pays: the 2–4 pivotal questions, or when their guess missed. Have them explain it back or apply it ("in your repo, where would this go?"). If their guess already showed understanding, skip the check.
-4. **Mark it:** ✅ got it · 🟡 shaky (note the gap) · ❓ raised a new question. On an HTML page, update the map in place. In chat, show a one-line marker (`Q2/7 ✅`) and redraw the Mermaid map only when the question list changes or at the recap.
+4. **Mark it:** ✅ got it · 🟡 shaky (note the gap) · ❓ raised a new question. On an HTML page, update the visual in place. In chat, show a one-line marker (`Q2/7 ✅`) and redraw the visual only when the question list changes or at the recap.
 
 **New questions loop back to cycle 2:** add them, re-order, park what is off-goal. If the list keeps growing, finish the core first.
 
@@ -104,7 +104,7 @@ Updated: YYYY-MM-DD
 - Learned with learn-it: (topic, date, one-line takeaway)
 ```
 
-**Topic notes** — `~/.learn-it/topics/<slug>.md` (plus `<slug>.html` if you made a page): the source, why it matters, the question list with status, the Mermaid map, gaps and Later. A rerun on the same topic resumes from here.
+**Topic notes** — `~/.learn-it/topics/<slug>.md` (plus `<slug>.html` if you made a page): the source, why it matters, the question list with status, the visual, gaps and Later. A rerun on the same topic resumes from here.
 
 Everything under `~/.learn-it/` holds work context only: never secrets, credentials, tokens, private URLs or personal details, including in code examples.
 
