@@ -1,0 +1,12 @@
+# rust/.cargo/config.toml
+# Linker flags ONLY. Nothing here may change float semantics: no target-cpu,
+# no fast-math, no target-feature that enables FMA contraction.
+# Cargo reads this file from the working directory, so every script runs
+# cargo from rust/ (otherwise test and build use different flags and keep
+# rebuilding each other's target).
+
+[target.x86_64-unknown-linux-gnu]
+linker = "clang"
+# Recent Rust links x86_64 Linux with its bundled rust-lld by default, which
+# overrides -fuse-ld=mold unless the lld linker feature is turned off.
+rustflags = ["-C", "link-arg=-fuse-ld=mold", "-C", "linker-features=-lld"]

@@ -1,0 +1,38 @@
+# Compose file for a Coolify-style PaaS ("Docker Compose" build pack).
+# Browser clients: wss://<play-host> -> the PaaS proxy's TLS on 443 -> WS_PORT (kept internal).
+# Native clients: UDP_PORT published directly on the host.
+# Every value is set in the PaaS UI. Deployment strategy: Recreate (one writer per save).
+services:
+  game-server:
+    build:
+      context: ../..
+      dockerfile: tools/server/Dockerfile
+    init: true                      # PID 1 that forwards SIGTERM even before the game installs its handler
+    restart: unless-stopped
+    stop_signal: SIGTERM
+    stop_grace_period: 60s          # longer than the server's final-save wait
+    mem_limit: 1280m                # measured: idle 193 MiB, 8 bots 194 MiB
+    cpus: 1.5
+    expose:
+      - "${WS_PORT}"
+    ports:
+      - "${UDP_PORT}:${UDP_PORT}/udp"
+    environment:
+      DATA_DIR: /data
+      UDP_PORT: "${UDP_PORT}"
+      WS_PORT: "${WS_PORT}"
+      MAX_PLAYERS: "${MAX_PLAYERS:-8}"
+      WORLD_SEED: "${WORLD_SEED}"
+      SERVER_PASSWORD: "${SERVER_PASSWORD:-}"   # hashed at load, never logged
+      TRUSTED_PROXIES: "${TRUSTED_PROXIES}"     # the proxy network only, not every private range
+      STARTER_KIT: "false"
+    volumes:
+      - game-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:$${WS_PORT}/healthz >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+volumes:
+  game-data:
