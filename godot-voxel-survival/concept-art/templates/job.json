@@ -1,0 +1,20 @@
+{
+  "lane": "creatures",
+  "note": "who asked for this and why, in one line",
+  "images": [
+    {
+      "name": "boar_front",
+      "prompt": "One full-body wild boar, orthographic straight front, centred, generous margin, neutral symmetrical stance, separate every appendage in projection, air between each adjacent ankle, count the legs: FOUR. Flat uniform #C8CCCF, no wall, floor, shadow or text. Matte diffuse colour only, no glow.",
+      "aspect": "1:1",
+      "takes": 1,
+      "refs": []
+    },
+    {
+      "name": "boar_left",
+      "prompt": "Rotate the camera exactly 90 degrees around the same stationary boar to its left side. Never copy or mirror reference 1. Nose at image left, exactly one near eye visible, full body depth to the rear. Same scale, baseline and markings as reference 1. Flat uniform #C8CCCF, matte, no glow.",
+      "aspect": "1:1",
+      "takes": 1,
+      "refs": ["refs/boar_front_accepted.jpg"]
+    }
+  ]
+}
