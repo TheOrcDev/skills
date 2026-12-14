@@ -69,6 +69,39 @@ npx skills add TheOrcDev/skills --full-depth --skill new-adventure
 
 Install the others the same way, and keep them side by side: they link to each other and `new-adventure` copies files from `painted-hero` and `look-gate`.
 
+## ⛏️ Godot voxel survival
+
+Fourteen skills for building a co-op voxel survival game with AI agents in Godot 4.7 with a Rust voxel world: diggable terrain, host-authoritative co-op, playable races with real animation, building with visible construction, creatures, weather, a dedicated server and a web build. Pulled out of Long Thaw, built by parallel agent lanes that pushed straight to `main` with every push reviewed by a different model. Every rule carries the failure that set it. They live in [`godot-voxel-survival/`](godot-voxel-survival/README.md), with the production map and the tested scripts.
+
+| Skill | Purpose |
+|---|---|
+| [voxel-survival-setup](godot-voxel-survival/voxel-survival-setup/SKILL.md) | Lanes, the board, one `test.sh`, a fair GPU lock and proof only from the exported release client |
+| [cross-model-review](godot-voxel-survival/cross-model-review/SKILL.md) | The other model reviews every push: re-measured, fault-seeded, frame-checked, numbered findings |
+| [rust-voxel-world](godot-voxel-survival/rust-voxel-world/SKILL.md) | Deterministic Rust voxel crates and the gdext bridge: ops, LOD, streaming, colliders, saves, parity |
+| [coop-netcode](godot-voxel-survival/coop-netcode/SKILL.md) | Host-authoritative ENet and WebSocket, HostGuard refusals, crash-safe op logs, paced late join |
+| [deploy-builds](godot-voxel-survival/deploy-builds/SKILL.md) | Docker dedicated server behind a Coolify-style PaaS, web export and continuous deploy |
+| [matte-look](godot-voxel-survival/matte-look/SKILL.md) | Texel-snapped matte lighting, zero emission, lamps on the web Compatibility renderer |
+| [foliage-weather](godot-voxel-survival/foliage-weather/SKILL.md) | Grass, trees, synced wind, host weather, lying snow and shelter, under a frame budget |
+| [race-rigs](godot-voxel-survival/race-rigs/SKILL.md) | One skeleton for every race, proportion and clip gates, the animation lessons, Blender-to-Godot parity |
+| [held-gear](godot-voxel-survival/held-gear/SKILL.md) | Sockets, grips, hand IK, carry, and Rule 41: carried gear swings with the gait |
+| [visible-construction](godot-voxel-survival/visible-construction/SKILL.md) | A size standard every body fits, staged prefabs, flatten and protection, pieces lowering into place |
+| [wildlife-tripo](godot-voxel-survival/wildlife-tripo/SKILL.md) | Animals and night monsters from Tripo meshes, gait-table motion, readable attack tells |
+| [trellis-props](godot-voxel-survival/trellis-props/SKILL.md) | TRELLIS.2 on Colab or Tripo through one ingest: masks first, raw-master review, budgets, LODs |
+| [concept-art](godot-voxel-survival/concept-art/SKILL.md) | Concepts, turnarounds, model sheets and keyframes from one image model, proven per file |
+| [trailer-pipeline](godot-voxel-survival/trailer-pipeline/SKILL.md) | Trailer clips, music, voice and SFX on a credit ledger, loudness on the shipped files, game sound |
+
+Start a game:
+
+```bash
+npx skills add TheOrcDev/skills --full-depth --skill voxel-survival-setup
+```
+
+```bash
+npx shadcn@latest add TheOrcDev/skills/voxel-survival-setup
+```
+
+Install the others the same way and keep them side by side: they link to each other by relative path.
+
 ## 🖍️ Video editing
 
 Skills for scripting, cutting, posting and editing video content live in [`video-editing/`](video-editing/README.md). Short format, Longs, board overlays and talking-head intro overlays live here; other video skills will land in the same directory as they are written.

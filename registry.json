@@ -3374,6 +3374,563 @@
           "target": "~/.claude/skills/logo-reveal/template/tsconfig.json"
         }
       ]
+    },
+    {
+      "name": "voxel-survival-setup",
+      "type": "registry:item",
+      "title": "Voxel Survival Setup",
+      "description": "Set up a Godot 4.7 + Rust co-op voxel survival project for parallel AI agent lanes on one machine: lanes, an append-only board, one test.sh with per-run isolation, heavy.sh and a fair three-mode GPU lock, and proof only from the exported release client (QA runner, capture script, frame stats, contact sheets). Scripts tested. Part of the godot-voxel-survival collection. Installs to ~/.claude/skills/voxel-survival-setup/.",
+      "files": [
+        {
+          "path": "godot-voxel-survival/voxel-survival-setup/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/voxel-survival-setup/SKILL.md"
+        },
+        {
+          "path": "godot-voxel-survival/voxel-survival-setup/RULES.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/voxel-survival-setup/RULES.md"
+        },
+        {
+          "path": "godot-voxel-survival/voxel-survival-setup/WORKFLOW.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/voxel-survival-setup/WORKFLOW.md"
+        },
+        {
+          "path": "godot-voxel-survival/voxel-survival-setup/references/capture-contract.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/voxel-survival-setup/references/capture-contract.md"
+        },
+        {
+          "path": "godot-voxel-survival/voxel-survival-setup/scripts/contact_sheet.sh",
+          "type": "registry:file",
+          "target": "~/.claude/skills/voxel-survival-setup/scripts/contact_sheet.sh"
+        },
+        {
+          "path": "godot-voxel-survival/voxel-survival-setup/scripts/frame_stats.py",
+          "type": "registry:file",
+          "target": "~/.claude/skills/voxel-survival-setup/scripts/frame_stats.py"
+        },
+        {
+          "path": "godot-voxel-survival/voxel-survival-setup/scripts/gpu_lock.sh",
+          "type": "registry:file",
+          "target": "~/.claude/skills/voxel-survival-setup/scripts/gpu_lock.sh"
+        },
+        {
+          "path": "godot-voxel-survival/voxel-survival-setup/scripts/heavy.sh",
+          "type": "registry:file",
+          "target": "~/.claude/skills/voxel-survival-setup/scripts/heavy.sh"
+        },
+        {
+          "path": "godot-voxel-survival/voxel-survival-setup/templates/AGENTS.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/voxel-survival-setup/templates/AGENTS.md"
+        },
+        {
+          "path": "godot-voxel-survival/voxel-survival-setup/templates/board.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/voxel-survival-setup/templates/board.md"
+        },
+        {
+          "path": "godot-voxel-survival/voxel-survival-setup/templates/qa/qa_runner.gd",
+          "type": "registry:file",
+          "target": "~/.claude/skills/voxel-survival-setup/templates/qa/qa_runner.gd"
+        },
+        {
+          "path": "godot-voxel-survival/voxel-survival-setup/templates/qa/scenarios/smoke.gd",
+          "type": "registry:file",
+          "target": "~/.claude/skills/voxel-survival-setup/templates/qa/scenarios/smoke.gd"
+        },
+        {
+          "path": "godot-voxel-survival/voxel-survival-setup/templates/tools/capture.sh",
+          "type": "registry:file",
+          "target": "~/.claude/skills/voxel-survival-setup/templates/tools/capture.sh"
+        },
+        {
+          "path": "godot-voxel-survival/voxel-survival-setup/templates/tools/godot.sh",
+          "type": "registry:file",
+          "target": "~/.claude/skills/voxel-survival-setup/templates/tools/godot.sh"
+        },
+        {
+          "path": "godot-voxel-survival/voxel-survival-setup/templates/tools/test.sh",
+          "type": "registry:file",
+          "target": "~/.claude/skills/voxel-survival-setup/templates/tools/test.sh"
+        },
+        {
+          "path": "godot-voxel-survival/voxel-survival-setup/tests/test_gpu_lock.py",
+          "type": "registry:file",
+          "target": "~/.claude/skills/voxel-survival-setup/tests/test_gpu_lock.py"
+        }
+      ]
+    },
+    {
+      "name": "cross-model-review",
+      "type": "registry:item",
+      "title": "Cross-Model Review",
+      "description": "Review every pushed slice with a different model than the author: independent re-measurement in the exported build, a seeded-fault table, frame-by-frame film checks, numbered findings with why the gate missed them, PASS/NOT PASS and re-review rounds. Review template and the 16 defect classes that kept coming back. Part of the godot-voxel-survival collection. Installs to ~/.claude/skills/cross-model-review/.",
+      "files": [
+        {
+          "path": "godot-voxel-survival/cross-model-review/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/cross-model-review/SKILL.md"
+        },
+        {
+          "path": "godot-voxel-survival/cross-model-review/RULES.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/cross-model-review/RULES.md"
+        },
+        {
+          "path": "godot-voxel-survival/cross-model-review/WORKFLOW.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/cross-model-review/WORKFLOW.md"
+        },
+        {
+          "path": "godot-voxel-survival/cross-model-review/references/defect-classes.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/cross-model-review/references/defect-classes.md"
+        },
+        {
+          "path": "godot-voxel-survival/cross-model-review/templates/review.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/cross-model-review/templates/review.md"
+        }
+      ]
+    },
+    {
+      "name": "rust-voxel-world",
+      "type": "registry:item",
+      "title": "Rust Voxel World",
+      "description": "Deterministic smooth-voxel world as plain Rust crates loaded into Godot 4.7 through gdext: crate split, fixed-point chunks, sequenced edit ops, Transvoxel LOD without cracks, priority streaming, mesh pool, Jolt colliders, SQLite background saves, XOR chunk deltas, and parity on every build leg. Determinism clippy config included. Part of the godot-voxel-survival collection. Installs to ~/.claude/skills/rust-voxel-world/.",
+      "files": [
+        {
+          "path": "godot-voxel-survival/rust-voxel-world/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/rust-voxel-world/SKILL.md"
+        },
+        {
+          "path": "godot-voxel-survival/rust-voxel-world/RULES.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/rust-voxel-world/RULES.md"
+        },
+        {
+          "path": "godot-voxel-survival/rust-voxel-world/WORKFLOW.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/rust-voxel-world/WORKFLOW.md"
+        },
+        {
+          "path": "godot-voxel-survival/rust-voxel-world/references/parity.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/rust-voxel-world/references/parity.md"
+        },
+        {
+          "path": "godot-voxel-survival/rust-voxel-world/references/streaming.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/rust-voxel-world/references/streaming.md"
+        },
+        {
+          "path": "godot-voxel-survival/rust-voxel-world/templates/build_ext.sh",
+          "type": "registry:file",
+          "target": "~/.claude/skills/rust-voxel-world/templates/build_ext.sh"
+        },
+        {
+          "path": "godot-voxel-survival/rust-voxel-world/templates/cargo-config.toml",
+          "type": "registry:file",
+          "target": "~/.claude/skills/rust-voxel-world/templates/cargo-config.toml"
+        },
+        {
+          "path": "godot-voxel-survival/rust-voxel-world/templates/clippy.toml",
+          "type": "registry:file",
+          "target": "~/.claude/skills/rust-voxel-world/templates/clippy.toml"
+        }
+      ]
+    },
+    {
+      "name": "coop-netcode",
+      "type": "registry:item",
+      "title": "Co-op Netcode",
+      "description": "Host-authoritative co-op over ENet and WebSocket for a Godot voxel game: one session node, a HostGuard refusing NaN, out-of-bounds, out-of-reach, forged and over-rate requests, ops as replication with a crash-safe log, paced late join, interpolation timebase, Steam isolated. HostGuard template with a headless test. Part of the godot-voxel-survival collection. Installs to ~/.claude/skills/coop-netcode/.",
+      "files": [
+        {
+          "path": "godot-voxel-survival/coop-netcode/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/coop-netcode/SKILL.md"
+        },
+        {
+          "path": "godot-voxel-survival/coop-netcode/RULES.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/coop-netcode/RULES.md"
+        },
+        {
+          "path": "godot-voxel-survival/coop-netcode/WORKFLOW.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/coop-netcode/WORKFLOW.md"
+        },
+        {
+          "path": "godot-voxel-survival/coop-netcode/templates/host_guard.gd",
+          "type": "registry:file",
+          "target": "~/.claude/skills/coop-netcode/templates/host_guard.gd"
+        },
+        {
+          "path": "godot-voxel-survival/coop-netcode/tests/test_host_guard.gd",
+          "type": "registry:file",
+          "target": "~/.claude/skills/coop-netcode/tests/test_host_guard.gd"
+        }
+      ]
+    },
+    {
+      "name": "deploy-builds",
+      "type": "registry:item",
+      "title": "Deploy Builds",
+      "description": "Ship a Godot + Rust gdext game twice: a headless dedicated server in a three-stage Docker image behind a Coolify-style PaaS (SIGTERM save, health check, backups, firewall traps), and a single-threaded web export with verified gdext patches and a continuous deploy that checks the live bytes and rolls back. Part of the godot-voxel-survival collection. Installs to ~/.claude/skills/deploy-builds/.",
+      "files": [
+        {
+          "path": "godot-voxel-survival/deploy-builds/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/deploy-builds/SKILL.md"
+        },
+        {
+          "path": "godot-voxel-survival/deploy-builds/RULES.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/deploy-builds/RULES.md"
+        },
+        {
+          "path": "godot-voxel-survival/deploy-builds/WORKFLOW.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/deploy-builds/WORKFLOW.md"
+        },
+        {
+          "path": "godot-voxel-survival/deploy-builds/templates/Dockerfile",
+          "type": "registry:file",
+          "target": "~/.claude/skills/deploy-builds/templates/Dockerfile"
+        },
+        {
+          "path": "godot-voxel-survival/deploy-builds/templates/compose.yml",
+          "type": "registry:file",
+          "target": "~/.claude/skills/deploy-builds/templates/compose.yml"
+        },
+        {
+          "path": "godot-voxel-survival/deploy-builds/templates/entrypoint.sh",
+          "type": "registry:file",
+          "target": "~/.claude/skills/deploy-builds/templates/entrypoint.sh"
+        },
+        {
+          "path": "godot-voxel-survival/deploy-builds/templates/webgl-link-probe.js",
+          "type": "registry:file",
+          "target": "~/.claude/skills/deploy-builds/templates/webgl-link-probe.js"
+        }
+      ]
+    },
+    {
+      "name": "matte-look",
+      "type": "registry:item",
+      "title": "Matte Look",
+      "description": "A matte, texel-lit look for a Godot 4.7 voxel game on Forward+ and Compatibility: one texel density, one material per texel, light snapped to texel centres, a custom light() for flat terrain, zero emission, midnight in every look gate, and lamps without WebGL link hitches. Still-diff tool with tests. Part of the godot-voxel-survival collection. Installs to ~/.claude/skills/matte-look/.",
+      "files": [
+        {
+          "path": "godot-voxel-survival/matte-look/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/matte-look/SKILL.md"
+        },
+        {
+          "path": "godot-voxel-survival/matte-look/RULES.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/matte-look/RULES.md"
+        },
+        {
+          "path": "godot-voxel-survival/matte-look/WORKFLOW.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/matte-look/WORKFLOW.md"
+        },
+        {
+          "path": "godot-voxel-survival/matte-look/references/shaders.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/matte-look/references/shaders.md"
+        },
+        {
+          "path": "godot-voxel-survival/matte-look/scripts/still_diff.py",
+          "type": "registry:file",
+          "target": "~/.claude/skills/matte-look/scripts/still_diff.py"
+        },
+        {
+          "path": "godot-voxel-survival/matte-look/tests/test_still_diff.py",
+          "type": "registry:file",
+          "target": "~/.claude/skills/matte-look/tests/test_still_diff.py"
+        }
+      ]
+    },
+    {
+      "name": "foliage-weather",
+      "type": "registry:item",
+      "title": "Foliage and Weather",
+      "description": "Grass, trees, one synced wind and host-authoritative weather with lying snow, wetness and shelter for a Godot voxel game, all from shader globals with one owner each: grass cells inside a frame budget, LODs sharing structure, generated tree cleanup, every weather state handled, gates against a clear control. Part of the godot-voxel-survival collection. Installs to ~/.claude/skills/foliage-weather/.",
+      "files": [
+        {
+          "path": "godot-voxel-survival/foliage-weather/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/foliage-weather/SKILL.md"
+        },
+        {
+          "path": "godot-voxel-survival/foliage-weather/RULES.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/foliage-weather/RULES.md"
+        },
+        {
+          "path": "godot-voxel-survival/foliage-weather/WORKFLOW.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/foliage-weather/WORKFLOW.md"
+        },
+        {
+          "path": "godot-voxel-survival/foliage-weather/references/globals.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/foliage-weather/references/globals.md"
+        }
+      ]
+    },
+    {
+      "name": "race-rigs",
+      "type": "registry:item",
+      "title": "Race Rigs",
+      "description": "Playable humanoid races on one shared skeleton: bone-length profiles, a rig proportion gate on the shipped mesh, region-flooded weights, clips as functions solved per body, every-frame clip gates (gait, dig, grip, fist, burial, rest pole), Blender-to-Godot parity and the runtime modifier order. GLB rest-pole audit with tests. Part of the godot-voxel-survival collection. Installs to ~/.claude/skills/race-rigs/.",
+      "files": [
+        {
+          "path": "godot-voxel-survival/race-rigs/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/race-rigs/SKILL.md"
+        },
+        {
+          "path": "godot-voxel-survival/race-rigs/RULES.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/race-rigs/RULES.md"
+        },
+        {
+          "path": "godot-voxel-survival/race-rigs/WORKFLOW.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/race-rigs/WORKFLOW.md"
+        },
+        {
+          "path": "godot-voxel-survival/race-rigs/references/gates.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/race-rigs/references/gates.md"
+        },
+        {
+          "path": "godot-voxel-survival/race-rigs/scripts/glb_rest_audit.py",
+          "type": "registry:file",
+          "target": "~/.claude/skills/race-rigs/scripts/glb_rest_audit.py"
+        },
+        {
+          "path": "godot-voxel-survival/race-rigs/tests/test_glb_rest_audit.py",
+          "type": "registry:file",
+          "target": "~/.claude/skills/race-rigs/tests/test_glb_rest_audit.py"
+        }
+      ]
+    },
+    {
+      "name": "held-gear",
+      "type": "registry:item",
+      "title": "Held Gear",
+      "description": "Visible gear on humanoid characters: a pure gear selector, sockets and grip markers, hand IK to the item, power grips measured on skin, grip sockets never cross-faded, loads fitted to the posed body, rescue carry, and Rule 41 (carried gear lags and swings with the gait, bounded, never rigid). Spring template with a headless test. Part of the godot-voxel-survival collection. Installs to ~/.claude/skills/held-gear/.",
+      "files": [
+        {
+          "path": "godot-voxel-survival/held-gear/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/held-gear/SKILL.md"
+        },
+        {
+          "path": "godot-voxel-survival/held-gear/RULES.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/held-gear/RULES.md"
+        },
+        {
+          "path": "godot-voxel-survival/held-gear/WORKFLOW.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/held-gear/WORKFLOW.md"
+        },
+        {
+          "path": "godot-voxel-survival/held-gear/templates/trail_spring.gd",
+          "type": "registry:file",
+          "target": "~/.claude/skills/held-gear/templates/trail_spring.gd"
+        },
+        {
+          "path": "godot-voxel-survival/held-gear/tests/test_trail_spring.gd",
+          "type": "registry:file",
+          "target": "~/.claude/skills/held-gear/tests/test_trail_spring.gd"
+        }
+      ]
+    },
+    {
+      "name": "visible-construction",
+      "type": "registry:item",
+      "title": "Visible Construction",
+      "description": "Prefab building with visible construction in a co-op voxel game: one size standard every body fits, stages on typed sockets, host-validated placement, a versioned flatten op with a matching rotated protection box, fixed-point credit with refunds from actuals, shared colliders, funded pieces lowering solid, budgets on shipped bytes. Lint and protection template with tests. Part of the godot-voxel-survival collection. Installs to ~/.claude/skills/visible-construction/.",
+      "files": [
+        {
+          "path": "godot-voxel-survival/visible-construction/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/visible-construction/SKILL.md"
+        },
+        {
+          "path": "godot-voxel-survival/visible-construction/RULES.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/visible-construction/RULES.md"
+        },
+        {
+          "path": "godot-voxel-survival/visible-construction/WORKFLOW.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/visible-construction/WORKFLOW.md"
+        },
+        {
+          "path": "godot-voxel-survival/visible-construction/references/data.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/visible-construction/references/data.md"
+        },
+        {
+          "path": "godot-voxel-survival/visible-construction/scripts/size_standard_lint.py",
+          "type": "registry:file",
+          "target": "~/.claude/skills/visible-construction/scripts/size_standard_lint.py"
+        },
+        {
+          "path": "godot-voxel-survival/visible-construction/templates/protection_volumes.gd",
+          "type": "registry:file",
+          "target": "~/.claude/skills/visible-construction/templates/protection_volumes.gd"
+        },
+        {
+          "path": "godot-voxel-survival/visible-construction/tests/test_protection_volumes.gd",
+          "type": "registry:file",
+          "target": "~/.claude/skills/visible-construction/tests/test_protection_volumes.gd"
+        },
+        {
+          "path": "godot-voxel-survival/visible-construction/tests/test_size_standard_lint.py",
+          "type": "registry:file",
+          "target": "~/.claude/skills/visible-construction/tests/test_size_standard_lint.py"
+        }
+      ]
+    },
+    {
+      "name": "wildlife-tripo",
+      "type": "registry:item",
+      "title": "Wildlife via Tripo",
+      "description": "Animals and night monsters from Tripo meshes for a Godot survival game: anatomically checked concept views, one paid take under hard caps, decimation that keeps the generated surface, rigs from mesh landmarks, gait-table motion with rigid IK, contact and stride gates against real animal references, and host-owned attack tells that read on screen. Part of the godot-voxel-survival collection. Installs to ~/.claude/skills/wildlife-tripo/.",
+      "files": [
+        {
+          "path": "godot-voxel-survival/wildlife-tripo/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/wildlife-tripo/SKILL.md"
+        },
+        {
+          "path": "godot-voxel-survival/wildlife-tripo/RULES.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/wildlife-tripo/RULES.md"
+        },
+        {
+          "path": "godot-voxel-survival/wildlife-tripo/WORKFLOW.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/wildlife-tripo/WORKFLOW.md"
+        },
+        {
+          "path": "godot-voxel-survival/wildlife-tripo/references/gaits.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/wildlife-tripo/references/gaits.md"
+        }
+      ]
+    },
+    {
+      "name": "trellis-props",
+      "type": "registry:item",
+      "title": "TRELLIS Props",
+      "description": "Props from TRELLIS.2 on Colab (or Tripo for thin parts) through one ingest: pinned batch, masks inspected before reconstruction, a raw-face guard, session restart after CUDA OOM, compute units budgeted, raw-master review, then category bands, texel density, palette, uncompressed embedded textures, grounded colliders and LODs. Texture-size solver with tests. Part of the godot-voxel-survival collection. Installs to ~/.claude/skills/trellis-props/.",
+      "files": [
+        {
+          "path": "godot-voxel-survival/trellis-props/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/trellis-props/SKILL.md"
+        },
+        {
+          "path": "godot-voxel-survival/trellis-props/RULES.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/trellis-props/RULES.md"
+        },
+        {
+          "path": "godot-voxel-survival/trellis-props/WORKFLOW.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/trellis-props/WORKFLOW.md"
+        },
+        {
+          "path": "godot-voxel-survival/trellis-props/scripts/texture_size.py",
+          "type": "registry:file",
+          "target": "~/.claude/skills/trellis-props/scripts/texture_size.py"
+        },
+        {
+          "path": "godot-voxel-survival/trellis-props/tests/test_texture_size.py",
+          "type": "registry:file",
+          "target": "~/.claude/skills/trellis-props/tests/test_texture_size.py"
+        }
+      ]
+    },
+    {
+      "name": "concept-art",
+      "type": "registry:item",
+      "title": "Concept Art",
+      "description": "Every 2D image a 3D game needs from one image model (Nano Banana 3 in Long Thaw), proven per file through an immutable folder-per-job queue: style blocks, numbered references with roles, turnarounds that rotate and never mirror, counted limbs, flat key-grey model sheets with no baked light for image-to-3D, and concepts shown beside the engine. Part of the godot-voxel-survival collection. Installs to ~/.claude/skills/concept-art/.",
+      "files": [
+        {
+          "path": "godot-voxel-survival/concept-art/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/concept-art/SKILL.md"
+        },
+        {
+          "path": "godot-voxel-survival/concept-art/RULES.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/concept-art/RULES.md"
+        },
+        {
+          "path": "godot-voxel-survival/concept-art/WORKFLOW.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/concept-art/WORKFLOW.md"
+        },
+        {
+          "path": "godot-voxel-survival/concept-art/templates/job.json",
+          "type": "registry:file",
+          "target": "~/.claude/skills/concept-art/templates/job.json"
+        }
+      ]
+    },
+    {
+      "name": "trailer-pipeline",
+      "type": "registry:item",
+      "title": "Trailer Pipeline",
+      "description": "A game trailer and its sound with generative tools: keyframes to image-to-video clips checked against their first frame, music analysed for hits and tails, voice and SFX through a reserve-then-settle ledger, true peak on the encoded files, an edit cut to the music, two-source review videos, and a manifest-driven game sound bank. Page video encoder with a test. Part of the godot-voxel-survival collection. Installs to ~/.claude/skills/trailer-pipeline/.",
+      "files": [
+        {
+          "path": "godot-voxel-survival/trailer-pipeline/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/trailer-pipeline/SKILL.md"
+        },
+        {
+          "path": "godot-voxel-survival/trailer-pipeline/RULES.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/trailer-pipeline/RULES.md"
+        },
+        {
+          "path": "godot-voxel-survival/trailer-pipeline/WORKFLOW.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/trailer-pipeline/WORKFLOW.md"
+        },
+        {
+          "path": "godot-voxel-survival/trailer-pipeline/references/game-sound.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/trailer-pipeline/references/game-sound.md"
+        },
+        {
+          "path": "godot-voxel-survival/trailer-pipeline/scripts/page_video.sh",
+          "type": "registry:file",
+          "target": "~/.claude/skills/trailer-pipeline/scripts/page_video.sh"
+        },
+        {
+          "path": "godot-voxel-survival/trailer-pipeline/tests/test_page_video.sh",
+          "type": "registry:file",
+          "target": "~/.claude/skills/trailer-pipeline/tests/test_page_video.sh"
+        }
+      ]
     }
   ]
 }
