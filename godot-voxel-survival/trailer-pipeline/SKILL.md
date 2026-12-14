@@ -55,4 +55,4 @@ edit to the music's beats -> title -> two encodes for the review page -> owner
 Keyframes come from [concept-art](../concept-art/SKILL.md); in-game footage
 from the exported client via
 [voxel-survival-setup](../voxel-survival-setup/WORKFLOW.md). Back to
-[the collection](../README.md).
+[the collection](https://github.com/TheOrcDev/skills/tree/main/godot-voxel-survival).

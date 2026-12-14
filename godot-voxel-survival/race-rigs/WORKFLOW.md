@@ -41,7 +41,7 @@ tools/heavy.sh blender -b art/<race>.blend -P tools/characters/bake_clips.py -- 
 tools/heavy.sh blender -b art/<race>.blend -P tools/characters/lint_clips.py      # LINT_CLIPS PASS|FAIL
 tools/heavy.sh blender -b -P tools/characters/lint_seeded.py                       # every seed fails, the control passes
 python3 tools/characters/report_diff.py --ref origin/main                          # only the metrics that changed
-python3 scripts/glb_rest_audit.py game/assets/characters/<race>.glb --pole-deg 0.15 # REST_AUDIT PASS|FAIL
+python3 <skills>/race-rigs/scripts/glb_rest_audit.py game/assets/characters/<race>.glb --pole-deg 0.15 # REST_AUDIT PASS|FAIL
 ```
 
 - A scratch bake never writes tracked reports; park scratch copies in a
@@ -86,7 +86,7 @@ tools/heavy.sh tools/test.sh
 tools/capture.sh animfeel        # slide <= 3 cm with >= 20 planted pairs, every race
 tools/capture.sh stairfit        # > 40 planted samples, 0 over 3 cm penetration
 tools/capture.sh <film> --mode=movie --fps=30
-scripts/contact_sheet.sh build/capture/<film>-movie/movie.mp4
+tools/contact_sheet.sh build/capture/<film>-movie/movie.mp4
 ```
 
 Film shots as data: front, side and three-quarter; a close shot of each tool

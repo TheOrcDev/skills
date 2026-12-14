@@ -49,12 +49,16 @@ tools/build_ext.sh --both
 ```
 
 [templates/build_ext.sh](templates/build_ext.sh) runs cargo from `rust/`,
-refuses `target-cpu` and `fast-math` in `RUSTFLAGS`, maps OS and arch to the
-paths in the `.gdextension` file, copies to a temp name and renames, and wraps
-cargo in `tools/heavy.sh`.
+refuses `target-cpu` and `fast-math` in `RUSTFLAGS`, turns hyphens in the
+crate name into underscores (as cargo does for the library file), writes
+`game/bin/<platform>/lib<LIB_NAME>.<platform>[.<arch>].<debug|release>.<ext>`,
+copies to a temp name and renames, and wraps cargo in `tools/heavy.sh`.
+[templates/world.gdextension](templates/world.gdextension) lists exactly those
+paths, and the [deploy-builds Dockerfile](../deploy-builds/templates/Dockerfile)
+puts the server's library at the same Linux path: keep all three in step.
 
 Export order, always: `build_ext.sh --release`, `godot --headless --import`,
-then `--export-release`.
+then `--export-release` (the setup skill's `tools/export.sh` does all three).
 
 ## 3. Parity
 

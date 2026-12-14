@@ -5,6 +5,8 @@
 # Usage: tools/build_ext.sh [--release|--both]
 # Env:   BRIDGE_CRATE (default: bridge), LIB_NAME (default: world),
 #        BIN_DIR (default: game/bin)
+# Writes game/bin/<platform>/lib<LIB_NAME>.<platform>[.<arch>].<debug|release>.<so|dylib>,
+# the paths in templates/world.gdextension and the deploy-builds Dockerfile.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CRATE="${BRIDGE_CRATE:-bridge}"
@@ -22,9 +24,9 @@ for v in "${RUSTFLAGS:-}" "${CARGO_ENCODED_RUSTFLAGS:-}"; do
 done
 
 case "$(uname -s)-$(uname -m)" in
-	Linux-x86_64) suffix="linux.x86_64"; ext="so"; prefix="lib" ;;
-	Linux-aarch64) suffix="linux.arm64"; ext="so"; prefix="lib" ;;
-	Darwin-arm64 | Darwin-x86_64) suffix="macos"; ext="dylib"; prefix="lib" ;;
+	Linux-x86_64) platform="linux"; suffix="linux.x86_64"; ext="so"; prefix="lib" ;;
+	Linux-aarch64) platform="linux"; suffix="linux.arm64"; ext="so"; prefix="lib" ;;
+	Darwin-arm64 | Darwin-x86_64) platform="macos"; suffix="macos"; ext="dylib"; prefix="lib" ;;
 	*) echo "build_ext: unsupported host $(uname -s)-$(uname -m)" >&2; exit 1 ;;
 esac
 
@@ -33,9 +35,10 @@ build() {
 	if [[ "$profile" == release ]]; then flag="--release"; dir="release"; fi
 	# From rust/ so .cargo/config.toml applies (it is read from the cwd).
 	(cd "$ROOT/rust" && ${HEAVY:+"$HEAVY"} cargo build -p "$CRATE" $flag)
-	local src="$ROOT/rust/target/$dir/${prefix}${CRATE}.${ext}"
-	local dst="$BIN/${prefix}${LIB}.${suffix}.${profile}.${ext}"
-	mkdir -p "$BIN"
+	# Cargo names the library after the crate with hyphens turned into underscores.
+	local src="$ROOT/rust/target/$dir/${prefix}${CRATE//-/_}.${ext}"
+	local dst="$BIN/$platform/${prefix}${LIB}.${suffix}.${profile}.${ext}"
+	mkdir -p "$BIN/$platform"
 	# Temp name then rename: a running Godot never maps a half-written library.
 	cp "$src" "$dst.tmp.$$"
 	mv -f "$dst.tmp.$$" "$dst"

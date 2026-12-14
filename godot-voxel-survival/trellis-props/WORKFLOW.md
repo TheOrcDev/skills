@@ -57,7 +57,7 @@ python3 tools/ingest/ingest.py ingest --input <archive>.glb --out-dir game/asset
         --category <cat> --height-m <m>
 python3 tools/ingest/ingest.py check
 python3 tools/ingest/ingest.py audit
-python3 scripts/texture_size.py --area-m2 1.8 --uv-fraction 0.62 --texels-per-m 64   # SIZE 112 density 65.7 (+2.7%)
+python3 <skills>/trellis-props/scripts/texture_size.py --area-m2 1.8 --uv-fraction 0.62 --texels-per-m 64   # SIZE 112 density 65.7 (+2.7%)
 ```
 
 `archive`: merge vertices, fix the axis convention, decimate to the archive

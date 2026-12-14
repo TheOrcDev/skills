@@ -84,8 +84,9 @@
     Measure each encoding with an EBU R128 meter at 4x oversampling and turn
     down until at most -1.0 dBTP; keep scratch files in float.
 18. **Some generators only work at whole-second durations.** One SFX model
-    returned identical full-scale static for all 440 footsteps asked at 1.5 s
-    (about -1 LUFS, true peak up to +7.3 dBTP), and a loud buzz at 2.5 and 4.5
+    returned full-scale static for 422 of 440 footsteps asked at 1.5 s
+    (about -1 LUFS, true peak up to +7.3 dBTP; the other 18 were quieter
+    synthetic buzz sweeps), and a loud buzz at 2.5 and 4.5
     s. Condition on `ceil(seconds)` and trim after. A take with more than 0.1%
     of samples at full scale or RMS above -12 dBFS is suspect, but that check
     misses the quieter buzz: whole seconds are the real guard.

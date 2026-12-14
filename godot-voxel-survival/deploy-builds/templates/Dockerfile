@@ -3,7 +3,9 @@
 #   docker build -f tools/server/Dockerfile -t <game>-server .
 # Needs no Git LFS: the server preset excludes the art, and so does this file.
 #
-# Fill in: <bridge-crate>, <lib>, <game>, the Godot version and both SHA-512
+# Fill in: <bridge-crate> (the package name), <bridge_crate> (the same with
+# underscores), <lib> (as in rust-voxel-world/templates/world.gdextension), <game>,
+# the Godot version and both SHA-512
 # values (copy them from the official release page; never skip the check).
 
 # --- 1. Rust extension ---------------------------------------------------------
@@ -45,7 +47,8 @@ COPY game/content /src/game/content
 COPY game/scenes /src/game/scenes
 COPY game/src /src/game/src
 RUN mkdir -p /src/game/bin/linux /out
-COPY --from=rust-builder /src/rust/target/release/lib<bridge-crate>.so /src/game/bin/linux/lib<lib>.linux.x86_64.release.so
+# Cargo names the library after the crate with hyphens as underscores (my-bridge -> libmy_bridge.so).
+COPY --from=rust-builder /src/rust/target/release/lib<bridge_crate>.so /src/game/bin/linux/lib<lib>.linux.x86_64.release.so
 # The headless import loads the debug entry of the .gdextension: give it the same library.
 RUN cp /src/game/bin/linux/lib<lib>.linux.x86_64.release.so /src/game/bin/linux/lib<lib>.linux.x86_64.debug.so
 RUN set -eux; \

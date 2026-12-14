@@ -1,8 +1,9 @@
 extends SceneTree
 ## Standalone checks for templates/host_guard.gd. No addon needed:
-##   godot --headless --path <any project> -s <this file>
-## or from this skill directory with a throwaway project (see WORKFLOW.md).
-## Prints "HOSTGUARD PASS n" or "HOSTGUARD FAIL ..." and exits 0 or 1.
+##   godot --headless --path <project> -s res://tests/test_host_guard.gd
+## after copying this skill's tests/ and templates/ folders side by side into any
+## Godot 4.7 project (see WORKFLOW.md, section 7).
+## Prints "HOSTGUARD PASS" or "HOSTGUARD FAIL ..." lines and exits 0 or 1.
 
 var failures: Array[String] = []
 

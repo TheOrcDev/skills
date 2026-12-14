@@ -63,4 +63,4 @@ host colliders, the client visuals and the LOD batches all use it.
 Terrain flatten and protection use the op rules in
 [rust-voxel-world](../rust-voxel-world/RULES.md); requests use the guard in
 [coop-netcode](../coop-netcode/SKILL.md); the builder's grips follow
-[held-gear](../held-gear/SKILL.md). Back to [the collection](../README.md).
+[held-gear](../held-gear/SKILL.md). Back to [the collection](https://github.com/TheOrcDev/skills/tree/main/godot-voxel-survival).

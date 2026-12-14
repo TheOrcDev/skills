@@ -66,4 +66,4 @@ browser check: real-GPU Chromium, late WebGL program links counted, console erro
   from environment variables set in the PaaS.
 
 The network protocol is in [coop-netcode](../coop-netcode/SKILL.md). Back to
-[the collection](../README.md).
+[the collection](https://github.com/TheOrcDev/skills/tree/main/godot-voxel-survival).

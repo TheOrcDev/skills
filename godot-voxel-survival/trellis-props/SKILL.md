@@ -63,4 +63,4 @@ ingest (same for every source): clean -> scale + ground -> band decimate -> unwr
 Concept images come from [concept-art](../concept-art/SKILL.md); building
 masters feed [visible-construction](../visible-construction/SKILL.md); trees
 feed [foliage-weather](../foliage-weather/SKILL.md). Back to
-[the collection](../README.md).
+[the collection](https://github.com/TheOrcDev/skills/tree/main/godot-voxel-survival).

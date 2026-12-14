@@ -75,24 +75,35 @@
 
 ## Rule 41: carried gear moves with the gait
 
-13. **What it says.** Carried and held gear shows bounded, gait-driven lag and
-    swing relative to the chest while the character moves, a tool trailed in
-    the hand included. Nothing rides the body rigidly like a rail. The motion
-    is limited so it never penetrates: fail above 3% hand or forearm burial,
-    on any tool or load penetration, a missed grip, a sliding stance or a
-    floating contact; record the worst frame.
+13. **What it says, and its scope.** A tool trailed in the hand, and other
+    settled two-handed carries, show bounded, gait-driven lag and swing
+    relative to the chest while the character moves. Nothing rides the body
+    rigidly like a rail, and the motion never touches the skin. It covers the
+    trailed-tool hold only; worn packs, the mallet on the belt, a torch, work
+    holds and the wrist spring (rule 20) are separate systems with their own
+    rules, and nothing drives an item twice. The general clip gates (hand and
+    forearm burial at most 3%, no tool through the body, planted feet) still
+    apply on top, as in [race-rigs](../race-rigs/RULES.md).
 14. **How it was found.** An offline diagnostic at 60 fps measured each item
-    relative to the chest after settling: 19 of 36 cases rigid (nine
-    two-handed tools at a run and sprint, the double axe at a sprint), the
-    spade moving 0.004 to 0.011 mm.
+    relative to the chest after settling: 19 of 36 cases rigid on the Orc
+    (nine two-handed tools at a run and sprint, the double axe at a sprint),
+    the spade moving 0.004 to 0.011 mm.
 15. **The solver.** A fixed-step spring (see
-    [templates/trail_spring.gd](templates/trail_spring.gd)) driven by the
-    chest-frame acceleration of a fixed marker at the rest grip point, never
-    by the hand (no IK feedback), low-passed with a 0.05 s time constant. A
-    translation spring (3.6 Hz, damping ratio 0.65, axis weights 0.35, 0.65,
-    1.0) and a pitch spring about the grip (2.6 Hz, 0.65), with soft
-    saturation (tanh) and a hard clamp. No canned gait wave. Signs checked: 5
-    m/s squared forward gives 9.1 mm of lag backward.
+    [templates/trail_spring.gd](templates/trail_spring.gd)) driven by an
+    immutable marker on the chest at the item's rest grip point, never by the
+    item or the hand (no IK feedback). The marker's frame is resampled at 60
+    Hz and its accelerations low-passed with a 0.05 s time constant. Linear
+    acceleration in chest axes drives a translation spring (3.6 Hz, damping
+    ratio 0.65, axis weights 0.35 across, 0.65 up, 1.0 fore-aft); angular
+    acceleration about the chest's X axis drives a pitch spring about the
+    grip point (2.6 Hz, 0.65), so the fist does not move when the item
+    pitches. The equilibrium is limited smoothly before integration and the
+    state is hard-clamped inside the loop (velocity slides along the limit),
+    so a sustained push cannot wind it up. No canned gait wave. Signs, in
+    Godot's convention (-Z forward): 5 m/s squared forward gives 9.1 mm of lag
+    backward; 6 rad/s squared of pitch gives about -1.2 degrees.
+    The template is a fresh rewrite of that design; Long Thaw's solver also
+    shifts its history on network corrections and fades on exit.
 16. **Limits come from the body, per tool.** From 40 mesh slices of each item
     against the posed skin: short tools 24 mm and 1.9 degrees, the double axe
     14 mm and 1.0, the spade 5 mm and 0.18. An Orc-tuned fit left 0.0 mm of
@@ -105,7 +116,10 @@
     drive one item from two systems.
 18. **Proof.** Every race at 30, 60 and 144 fps, every item through walk, run,
     sprint and walk, the first second ignored; per item and gait: travel,
-    pitch, skin gap, floor, reach room, grip gap, twist. The rigid floor
+    pitch, skin gap, floor, reach room, grip gap, twist. Long Thaw's runs:
+    0 rigid of 36 on the Orc, 0 of 108 on the other three races at 60 fps,
+    and 219 of 219 live cases across four races at 30, 60 and 144 fps with
+    minimum skin gaps of 8.9 to 13.8 mm per race. The rigid floor
     (travel under 1 mm and turn under 0.1 degree) is a noise floor, not proof
     the timing looks right: the timing is judged on film. At 144 fps the
     trail was first sampled at 48 Hz, cutting travel from 7.3 to 4.6 mm; it is
@@ -117,7 +131,10 @@
     step cap, so 30 and 144 fps feel the same (under 1% spread); never on the
     wire; zero references from host or network code; reset on a teleport over
     1 m or a hitch over 0.1 s; shifted, not reset, on a network correction;
-    faded to rest on exit; stable when `h^2 + 4 zeta h < 4`.
+    faded to rest on exit. Semi-implicit Euler on a damped spring is stable
+    when `(w*dt)^2 + 4*zeta*(w*dt) < 4`, with `w` the spring's angular
+    frequency (2*pi*Hz) and `dt` the step: at 3.6 Hz and 1/240 s, `w*dt` is
+    0.094, far inside.
 20. **Key the arm, simulate the wrist.** The owner rejected a rigid trailed
     axe at a run twice. The axe is gripped 3.6 cm under its centre of mass,
     so gravity barely restores it: the wrist is the spring (one degree of

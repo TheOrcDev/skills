@@ -4,7 +4,7 @@
 
 1. **The other model reviews.** Implementation alternated between two model
    families, and each lane's pushes went to the other family. A second pass by
-   the same model shares its blind spots; across the 235 reviews, the other
+   the same model shares its blind spots; across more than 230 reviews, the other
    family repeatedly caught install gaps, crashes and gates that could not
    fail.
 2. **A fresh thread with the artifacts, not the story.** The reviewer gets the

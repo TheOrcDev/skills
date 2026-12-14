@@ -1,6 +1,7 @@
 extends SceneTree
-## Headless checks for templates/protection_volumes.gd:
-##   godot --headless --path <project> -s <this file>
+## Headless checks for templates/protection_volumes.gd. Copy this skill's tests/ and
+## templates/ folders side by side into any Godot 4.7 project, then:
+##   godot --headless --path <project> -s res://tests/test_protection_volumes.gd
 ## Prints PROTECTION PASS or PROTECTION FAIL lines; exits 0 or 1.
 
 var failures: Array[String] = []

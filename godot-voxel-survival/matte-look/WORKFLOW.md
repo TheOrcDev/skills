@@ -53,9 +53,9 @@ tools/capture.sh daynight                          # brightness order, night not
 ## 6. Verify numerically
 
 ```sh
-python3 scripts/still_diff.py build/baseline/artdir build/capture/artdir --roi 50,850,450,1050
+python3 <skills>/matte-look/scripts/still_diff.py build/baseline/artdir build/capture/artdir --roi 50,850,450,1050
 # per file: mean signed, mean abs, p95, max, PSNR, pixels changed > 8/255; a summary line
-python3 scripts/still_diff.py a.png b.png --max-mean 0.002     # "no visible change" gate
+python3 <skills>/matte-look/scripts/still_diff.py a.png b.png --max-mean 0.002     # "no visible change" gate
 ```
 
 For costs, interleave A/B blocks at a fixed camera (on, off, off, on, on, off;

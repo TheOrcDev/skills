@@ -8,7 +8,7 @@ constants at the top). Measure your smallest and largest bodies first: the
 widest head, the tallest hunched height, the longest four-legged body.
 
 ```sh
-python3 scripts/size_standard_lint.py game/content/parts       # LINT OK n parts | LINT ERROR ...
+python3 <skills>/visible-construction/scripts/size_standard_lint.py game/content/parts       # LINT OK n parts | LINT ERROR ...
 python3 -m unittest discover -s tests -v                       # the lint's own tests
 ```
 
@@ -33,7 +33,13 @@ JSON. Commit the script and the `.blend`. Re-importing must leave no diff.
    rewind and reload, a crash between deposit and save, protected dig refused
    at 30 degrees and at radius plus band.
 
+The protection template's test loads `../templates/protection_volumes.gd`,
+so copy this skill's `templates/` and `tests/` folders side by side into a
+Godot 4.7 project (a throwaway one is fine) and run it there:
+
 ```sh
+cp -r <skills>/visible-construction/templates <skills>/visible-construction/tests <project>/
+godot --headless --path <project> --import
 godot --headless --path <project> -s res://tests/test_protection_volumes.gd   # PROTECTION PASS
 ```
 

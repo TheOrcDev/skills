@@ -50,4 +50,4 @@ Sheets feed [wildlife-tripo](../wildlife-tripo/SKILL.md),
 [race-rigs](../race-rigs/WORKFLOW.md); keyframes feed
 [trailer-pipeline](../trailer-pipeline/SKILL.md); the look is decided in the
 engine by [matte-look](../matte-look/SKILL.md). Back to
-[the collection](../README.md).
+[the collection](https://github.com/TheOrcDev/skills/tree/main/godot-voxel-survival).

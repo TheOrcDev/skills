@@ -1,6 +1,6 @@
 ---
 name: cross-model-review
-description: Reviews every pushed slice of an agent-built game with a different model than the one that wrote it, the way Long Thaw's 235 reviews did. Independent re-measurement in the exported build with the reviewer's own scripts, a seeded-fault table that proves each gate can fail, frame-by-frame film checks, numbered findings with severity and "why the gate missed it", a PASS or NOT PASS verdict, and re-review rounds that close findings only on fresh evidence. Ships the review template, the finding-ID scheme and a checklist of the 16 defect classes that kept coming back. Use when reviewing a commit, a plan or a film, when writing up or closing findings, when a gate passed but the picture looks wrong, or when the user says "review", "cross-review", "re-review", "second opinion", "seeded fault" or "is this really fixed".
+description: Reviews every pushed slice of an agent-built game with a different model than the one that wrote it, the way Long Thaw's 230-odd reviews did. Independent re-measurement in the exported build with the reviewer's own scripts, a seeded-fault table that proves each gate can fail, frame-by-frame film checks, numbered findings with severity and "why the gate missed it", a PASS or NOT PASS verdict, and re-review rounds that close findings only on fresh evidence. Ships the review template, the finding-ID scheme and a checklist of the 16 defect classes that kept coming back. Use when reviewing a commit, a plan or a film, when writing up or closing findings, when a gate passed but the picture looks wrong, or when the user says "review", "cross-review", "re-review", "second opinion", "seeded fault" or "is this really fixed".
 ---
 
 # cross-model-review
@@ -56,4 +56,4 @@ author pushes + board FACT
 
 This is the review half of the loop in
 [voxel-survival-setup](../voxel-survival-setup/SKILL.md). Back to
-[the collection](../README.md).
+[the collection](https://github.com/TheOrcDev/skills/tree/main/godot-voxel-survival).

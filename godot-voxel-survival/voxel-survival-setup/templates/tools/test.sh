@@ -74,7 +74,11 @@ tail -6 "$LOGS/gut.log"
 
 # --- Content lint and tool tests ----------------------------------------------
 echo "== content lint"
-python3 -B "$ROOT/tools/lint_content.py" > "$LOGS/lint.log" 2>&1 || { cat "$LOGS/lint.log"; fail lint; }
+if [[ -f "$ROOT/tools/lint_content.py" ]]; then
+	python3 -B "$ROOT/tools/lint_content.py" > "$LOGS/lint.log" 2>&1 || { cat "$LOGS/lint.log"; fail lint; }
+else
+	fail "tools/lint_content.py is missing (copy the starter from the voxel-survival-setup skill)"
+fi
 for d in "$ROOT"/tools/*/tests; do
 	[[ -d "$d" ]] || continue
 	echo "== unit tests: ${d#"$ROOT"/}"

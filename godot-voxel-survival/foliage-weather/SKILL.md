@@ -54,4 +54,4 @@ shaders: terrain, grass, flowers, shrubs, trees, props, precipitation all includ
 - Do not let a weather state fall through to a default rule.
 
 The texel and lighting rules these shaders follow are in
-[matte-look](../matte-look/SKILL.md). Back to [the collection](../README.md).
+[matte-look](../matte-look/SKILL.md). Back to [the collection](https://github.com/TheOrcDev/skills/tree/main/godot-voxel-survival).

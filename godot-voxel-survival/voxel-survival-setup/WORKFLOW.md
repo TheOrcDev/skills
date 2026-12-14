@@ -8,7 +8,7 @@
 | Display | `echo $WAYLAND_DISPLAY $DISPLAY` | Real window, or a private headless compositor for unattended captures |
 | Disk | `df -h .` | Alert threshold 40 GiB |
 | Git auth | `gh auth status`, `ssh -T git@github.com` | Use whichever works for pushes from the build box |
-| Toolchain | Godot + export templates, Rust, clang, mold, Blender LTS, git-lfs, ffmpeg | Pin exact versions on the board |
+| Toolchain | Godot + export templates, Rust, clang, mold, Blender LTS, git-lfs, ffmpeg, Python 3 with Pillow (and NumPy for still diffs) | Pin exact versions on the board |
 
 ## 1. Repo skeleton
 
@@ -19,18 +19,23 @@ docs/review/                      cross-model reviews (one file per review)
 docs/plan.md                      the plan; milestones with their proofs
 tools/godot.sh                    from templates/tools/godot.sh
 tools/test.sh                     from templates/tools/test.sh
+tools/export.sh                   from templates/tools/export.sh
 tools/capture.sh                  from templates/tools/capture.sh
+tools/lint_content.py             from templates/tools/lint_content.py (a starter: grow it)
 tools/gpu_lock.sh, tools/heavy.sh from scripts/
 tools/frame_stats.py, tools/contact_sheet.sh from scripts/
-tools/lint_content.py             project invariants (see RULES 28-33)
 game/project.godot                Jolt, interpolation, renderer, main scene pinned
+game/export_presets.cfg           "Linux client" (and later "Linux server", "Web")
+game/addons/gut/                  GUT, for game/test/
 game/qa/qa_runner.gd              autoload "QA" (templates/qa/qa_runner.gd)
 game/qa/scenarios/smoke.gd        first scenario
-rust/                             see rust-voxel-world
+rust/                             see rust-voxel-world (tools/build_ext.sh from there)
 ```
 
-Set the lock path for every agent on the machine (`GPU_LOCK_PATH`, the same
-for all worktrees). Make the scripts executable. Then:
+Every tool expects to sit in `tools/` beside the others; all are copies from
+this skill. Set the lock path for every agent on the machine
+(`GPU_LOCK_PATH`, the same for all worktrees). Make the scripts executable.
+Then:
 
 ```sh
 tools/test.sh                      # == ALL PASSED
@@ -114,7 +119,7 @@ Godot Movie Maker traps:
 
 ## 5. Look at it
 
-- `scripts/contact_sheet.sh build/capture/<scenario>/movie.mp4` and open the
+- `tools/contact_sheet.sh build/capture/<scenario>-movie/movie.mp4` and open the
   sheet; open every still at full size.
 - For motion: front and side views, a close shot of each tool action, 0.25x
   slow motion for runs, jumps and one work swing.

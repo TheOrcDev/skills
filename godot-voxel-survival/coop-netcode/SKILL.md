@@ -65,4 +65,4 @@ join: challenge -> request_join(token, protocol, manifest) -> snapshot header ->
 The world side of ops, deltas and digests is in
 [rust-voxel-world](../rust-voxel-world/SKILL.md); packaging the server is in
 [deploy-builds](../deploy-builds/SKILL.md). Back to
-[the collection](../README.md).
+[the collection](https://github.com/TheOrcDev/skills/tree/main/godot-voxel-survival).

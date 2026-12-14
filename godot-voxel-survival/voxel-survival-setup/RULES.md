@@ -22,7 +22,7 @@ before the first line of Long Thaw), most from Long Thaw itself.
    forearm sat 21 cm inside a thigh, because the burial gate counted the
    share of buried vertices (0.6%) and not their depth. Every asset goes
    `candidate -> lint-pass -> exported visual review -> owner accepted`.
-3. **Every gate fails closed.** The most common serious defect in 235
+3. **Every gate fails closed.** The most common serious defect in over 230
    reviews: a scenario failed its judge but exited 0, so the capture printed
    OK; a 100 ms latency gate passed with 0 samples because the worst value
    started at 0.0; a shell check matched `*PASS*` inside "FAIL ... PASS"; a

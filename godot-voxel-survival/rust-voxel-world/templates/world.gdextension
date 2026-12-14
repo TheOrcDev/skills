@@ -1,0 +1,18 @@
+; game/bin/world.gdextension - where Godot finds the Rust bridge library.
+; tools/build_ext.sh writes these exact paths (LIB_NAME=world), and the
+; deploy-builds Dockerfile places the server's copy at the Linux release path
+; (and the same file at the debug path, which the headless import loads).
+; The web build adds its own wasm entry (see deploy-builds).
+
+[configuration]
+entry_symbol = "gdext_rust_init"
+compatibility_minimum = 4.7
+reloadable = false
+
+[libraries]
+linux.debug.x86_64 = "res://bin/linux/libworld.linux.x86_64.debug.so"
+linux.release.x86_64 = "res://bin/linux/libworld.linux.x86_64.release.so"
+linux.debug.arm64 = "res://bin/linux/libworld.linux.arm64.debug.so"
+linux.release.arm64 = "res://bin/linux/libworld.linux.arm64.release.so"
+macos.debug = "res://bin/macos/libworld.macos.debug.dylib"
+macos.release = "res://bin/macos/libworld.macos.release.dylib"

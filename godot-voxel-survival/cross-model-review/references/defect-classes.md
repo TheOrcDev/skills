@@ -1,6 +1,6 @@
 # What kept going wrong
 
-Sixteen defect classes from 235 cross-model reviews of Long Thaw, ranked by
+Sixteen defect classes from over 230 cross-model reviews of Long Thaw, ranked by
 how many review files hit them (approximate). Use it as a checklist: for each
 class, ask the question and try the probe.
 
@@ -13,7 +13,7 @@ class, ask the question and try the probe.
 | 5 | **Only visible in an exported capture or film** | ~40 | Did anyone look at the release build's frames? | Re-capture; step through frames; several angles. |
 | 6 | **Frame-rate, timing and order dependence** | ~25 | Does it pass at 30, 60 and 144 fps, alone and in the suite? | Run at fixed 30 and 60; run the test alone; look for wall clock instead of sim time, `physics_frame` vs `process_frame`, float boundaries (9/30 is not 0.3), one-frame events aliasing at low fps. |
 | 7 | **Fix satisfies the gate, breaks the intent** | ~20 | Does the fix make the thing right, or the number right? | Look at it. Wing panels floated off the body to keep an overlap check at 0; a lint "fix" started 16,857 empty raycasts. |
-| 8 | **Fixed one instance, siblings broken** | ~15 | Where else was this pattern copied? | Grep for the pattern; run every race and species. An Orc-only fix; `if name in (ELK, OX)`. |
+| 8 | **Fixed one instance, siblings broken** | ~15 | Where else was this pattern copied? | Grep for the pattern; run every race and species. An Orc-only fix; a fix gated on a hand-picked list of two species. |
 | 9 | **Client/host divergence, trusting the client** | ~20 | Could a client send this value? Would a dedicated server see the same world? | NaN, forged ids, client-supplied tool or race, re-harvest, version handshakes missing a version. |
 | 10 | **Leaks, missing teardown, unbounded growth** | ~20 | What frees this, on every exit path? | Run long; count map sizes; check RIDs at exit; disconnect and reconnect. |
 | 11 | **NaN, INF and bounds** | ~20 | What does NaN do here? | Every float input through `is_finite` first. |

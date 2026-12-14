@@ -58,4 +58,4 @@ runtime (client only)     AnimationTree -> grip hold -> modifier chain (feet, le
 Held tools, sockets, carry and gear swing are in
 [held-gear](../held-gear/SKILL.md). Creatures are in
 [wildlife-tripo](../wildlife-tripo/SKILL.md). Back to
-[the collection](../README.md).
+[the collection](https://github.com/TheOrcDev/skills/tree/main/godot-voxel-survival).

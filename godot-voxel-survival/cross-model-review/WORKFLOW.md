@@ -27,7 +27,7 @@ tools/heavy.sh tools/test.sh                      # full suite
 
 ```sh
 tools/capture.sh <scenario>                       # exported release client, exclusive lock
-scripts/contact_sheet.sh build/capture/<scenario>-movie/movie.mp4
+tools/contact_sheet.sh build/capture/<scenario>-movie/movie.mp4
 ```
 
 Then write your own measurement in a scratch directory outside the tree (a

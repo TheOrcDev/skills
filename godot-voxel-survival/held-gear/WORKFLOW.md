@@ -44,13 +44,20 @@ rotation-only wrist align.
 
 ## 5. Rule 41 trail
 
+Run the template's test in any Godot 4.7 project, with this skill's
+`templates/` and `tests/` folders copied side by side (the test loads
+`../templates/trail_spring.gd`):
+
 ```sh
+cp -r <skill>/templates <skill>/tests <project>/
+godot --headless --path <project> --import
 godot --headless --path <project> -s res://tests/test_trail_spring.gd     # TRAIL PASS
 ```
 
 1. Wire [templates/trail_spring.gd](templates/trail_spring.gd) for each
-   settled carried item: input is the chest marker's acceleration in chest
-   space, output is an offset composed before hand IK.
+   settled trailed item: `setup(item_fitted_rest, grip_local, travel_m,
+   pitch_deg)` once, then each frame `update(chest_marker_global, delta)`
+   returns an offset; compose `fitted_rest * offset` before hand IK.
 2. Measure limits per tool from slices of the item against the posed skin
    (each race, the worst gait) and set travel and pitch clamps under them.
 3. Diagnostic per race at 30, 60 and 144 fps: every item through walk, run,

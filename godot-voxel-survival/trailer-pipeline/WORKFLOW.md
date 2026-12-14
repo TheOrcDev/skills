@@ -24,8 +24,8 @@ track to mute). For each clip:
 ```sh
 # first frame vs keyframe: mean absolute difference (8-bit)
 ffmpeg -v error -i clip.mp4 -frames:v 1 -y first.png
-python3 ../matte-look/scripts/still_diff.py keyframe.png first.png    # resize both to one size first
-../voxel-survival-setup/scripts/contact_sheet.sh clip.mp4 clip-sheet.jpg 4 2
+python3 <skills>/matte-look/scripts/still_diff.py keyframe.png first.png    # resize both to one size first
+<skills>/voxel-survival-setup/scripts/contact_sheet.sh clip.mp4 clip-sheet.jpg 4 2
 ```
 
 Write one note per clip: keep, weak (with the usable time range), or not for
@@ -62,7 +62,7 @@ Cut to the music's beats; slow some clips to 0.85 to 0.9x; voice on its cue
 times; title at the end. Export a master, then the page encodes:
 
 ```sh
-scripts/page_video.sh master.mov review/trailer 900k      # trailer.webm (VP9) + trailer.mp4 (H.264 yuv420p, faststart)
+<skills>/trailer-pipeline/scripts/page_video.sh master.mov review/trailer 900k      # trailer.webm (VP9) + trailer.mp4 (H.264 yuv420p, faststart)
 ```
 
 ```html

@@ -3447,9 +3447,19 @@
           "target": "~/.claude/skills/voxel-survival-setup/templates/tools/capture.sh"
         },
         {
+          "path": "godot-voxel-survival/voxel-survival-setup/templates/tools/export.sh",
+          "type": "registry:file",
+          "target": "~/.claude/skills/voxel-survival-setup/templates/tools/export.sh"
+        },
+        {
           "path": "godot-voxel-survival/voxel-survival-setup/templates/tools/godot.sh",
           "type": "registry:file",
           "target": "~/.claude/skills/voxel-survival-setup/templates/tools/godot.sh"
+        },
+        {
+          "path": "godot-voxel-survival/voxel-survival-setup/templates/tools/lint_content.py",
+          "type": "registry:file",
+          "target": "~/.claude/skills/voxel-survival-setup/templates/tools/lint_content.py"
         },
         {
           "path": "godot-voxel-survival/voxel-survival-setup/templates/tools/test.sh",
@@ -3457,9 +3467,19 @@
           "target": "~/.claude/skills/voxel-survival-setup/templates/tools/test.sh"
         },
         {
+          "path": "godot-voxel-survival/voxel-survival-setup/tests/test_capture_wrapper.sh",
+          "type": "registry:file",
+          "target": "~/.claude/skills/voxel-survival-setup/tests/test_capture_wrapper.sh"
+        },
+        {
           "path": "godot-voxel-survival/voxel-survival-setup/tests/test_gpu_lock.py",
           "type": "registry:file",
           "target": "~/.claude/skills/voxel-survival-setup/tests/test_gpu_lock.py"
+        },
+        {
+          "path": "godot-voxel-survival/voxel-survival-setup/tests/test_lint_content.py",
+          "type": "registry:file",
+          "target": "~/.claude/skills/voxel-survival-setup/tests/test_lint_content.py"
         }
       ]
     },
@@ -3541,6 +3561,11 @@
           "path": "godot-voxel-survival/rust-voxel-world/templates/clippy.toml",
           "type": "registry:file",
           "target": "~/.claude/skills/rust-voxel-world/templates/clippy.toml"
+        },
+        {
+          "path": "godot-voxel-survival/rust-voxel-world/templates/world.gdextension",
+          "type": "registry:file",
+          "target": "~/.claude/skills/rust-voxel-world/templates/world.gdextension"
         }
       ]
     },

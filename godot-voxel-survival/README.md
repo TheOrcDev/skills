@@ -54,6 +54,7 @@ to play, 13 whenever an asset needs a reference, 14 near a milestone.
 | Blender 4.5 LTS | bodies, clips, ingest | headless, `--factory-startup --python-exit-code 1` |
 | GUT | GDScript tests | |
 | ffmpeg | captures, contact sheets, page videos | |
+| Python 3 with Pillow and NumPy | the bundled scripts and their tests | Pillow for the capture still check, NumPy for still diffs; `uv run --with pillow --with numpy` works without installing |
 | git-lfs | art, models, audio | hydrate after every rebase |
 | Docker + a Coolify-style PaaS | the dedicated server | any small VM |
 | A static host (Vercel in Long Thaw) | the web build | single-threaded export needs no special headers |
@@ -83,24 +84,34 @@ npx shadcn@latest add TheOrcDev/skills/voxel-survival-setup
 | Skill | File | Test |
 |---|---|---|
 | voxel-survival-setup | `scripts/gpu_lock.sh`, `scripts/heavy.sh` | `tests/test_gpu_lock.py` (fairness, nesting, daemons, dead tickets) |
-| voxel-survival-setup | `scripts/frame_stats.py`, `scripts/contact_sheet.sh`, `templates/qa/qa_runner.gd` | run against synthetic captures and a headless smoke scenario |
-| rust-voxel-world | `templates/clippy.toml` | checked to fire on `sin`, `mul_add` and `DefaultHasher` |
+| voxel-survival-setup | `scripts/frame_stats.py`, `scripts/contact_sheet.sh`, `templates/qa/qa_runner.gd`, `templates/tools/export.sh` | run against synthetic captures, a headless smoke scenario, and a real export of a tiny project |
+| voxel-survival-setup | `templates/tools/capture.sh`, `templates/tools/lint_content.py` | `tests/test_capture_wrapper.sh` (stub client: Movie Maker size, fail-closed stills, debug and zero-frame runs), `tests/test_lint_content.py` |
+| rust-voxel-world | `templates/clippy.toml`, `templates/build_ext.sh` | clippy checked to fire on `sin`, `mul_add` and `DefaultHasher`; build_ext run on a hyphenated crate |
 | coop-netcode | `templates/host_guard.gd` | `tests/test_host_guard.gd` (headless Godot), fails with the finite check removed |
 | visible-construction | `templates/protection_volumes.gd`, `scripts/size_standard_lint.py` | `tests/test_protection_volumes.gd` (fails on a mirrored rotation), `tests/test_size_standard_lint.py` |
 | matte-look | `scripts/still_diff.py` | `tests/test_still_diff.py` |
 | race-rigs | `scripts/glb_rest_audit.py` | `tests/test_glb_rest_audit.py`; also flags the pre-fix work clips of a real race GLB and passes the fixed ones |
-| held-gear | `templates/trail_spring.gd` | `tests/test_trail_spring.gd` (lag direction, clamps, 30 vs 144 fps, resets) |
+| held-gear | `templates/trail_spring.gd` | `tests/test_trail_spring.gd` (lag direction and size, clamps without wind-up, grip pivot, 30 vs 144 fps, resets); fails on a flipped sign, an origin pivot or pitch from linear acceleration |
 | trellis-props | `scripts/texture_size.py` | `tests/test_texture_size.py` |
 | trailer-pipeline | `scripts/page_video.sh` | `tests/test_page_video.sh` |
 
-Everything else (Dockerfile, compose file, build scripts, capture script,
-shader sketches) is a template to adapt: syntax-checked, not run end to end
-here.
+Everything else (Dockerfile, compose file, shader sketches) is a template
+to adapt: checked, not run end to end here. The capture script has not been
+run against a real windowed client here, only against the stub.
+
+## Paths in the commands
+
+Commands in the workflows run from your game repo's root. `tools/...` are
+the copies you made from `voxel-survival-setup` (and `build_ext.sh` from
+`rust-voxel-world`). `<skills>/<skill>/scripts/...` runs a script straight
+from the installed skill (for Claude Code, `<skills>` is `~/.claude/skills`).
+GDScript template tests need the skill's `templates/` and `tests/` folders
+copied side by side into a Godot project; each test's header shows how.
 
 ## Where it came from
 
 Long Thaw, December 2026: four to eight lanes on one Linux box with a small
-integrated GPU, about 235 cross-model reviews in six days, and an owner who
+integrated GPU, over 230 cross-model reviews in six days, and an owner who
 sent back every motion that did not look real. The numbers quoted are Long
 Thaw's. Its source, art, story and servers are private; these skills
 describe the patterns in fresh words and fresh code.

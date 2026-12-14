@@ -27,12 +27,16 @@ day. Commands, the slice loop and the capture contract are in
 | GPU lock | [scripts/gpu_lock.sh](scripts/gpu_lock.sh) | `--exclusive`, `--gpu`, `--shared`; FIFO; dead tickets reaped |
 | Heavy jobs | [scripts/heavy.sh](scripts/heavy.sh) | Niced CPU work under `--shared` |
 | QA runner | [templates/qa/qa_runner.gd](templates/qa/qa_runner.gd) | `--qa=<scenario>` in the exported client; refuses editor and software GPUs |
-| Capture | [templates/tools/capture.sh](templates/tools/capture.sh) | Export, lock, run, scan the log, judge frame times |
+| Export | [templates/tools/export.sh](templates/tools/export.sh) | Extension, import, export in a fixed order; logs grepped; output only under `build/` |
+| Capture | [templates/tools/capture.sh](templates/tools/capture.sh) | Export, lock, run, scan the log, judge frame times and stills; Movie Maker size via a temporary `override.cfg` |
+| Content lint | [templates/tools/lint_content.py](templates/tools/lint_content.py) | A starter: Jolt, interpolation, pinned renderer and main scene, JSON parses, no stray `static var` or Steam names |
 | Frame stats | [scripts/frame_stats.py](scripts/frame_stats.py) | p50, p99, max, over-50 ms; `FRAMES PASS` or `FRAMES FAIL` |
 | Contact sheet | [scripts/contact_sheet.sh](scripts/contact_sheet.sh) | One image of a clip, so every frame gets looked at |
 
-`scripts/gpu_lock.sh` and `scripts/heavy.sh` have tests:
-`python3 -m unittest discover -s tests -v` (Linux, needs `flock`).
+All of `templates/tools/` and `scripts/` go into the game's `tools/` folder
+together. Tests (Linux; need `flock`, ffmpeg, Python 3, and `uv` for Pillow):
+`python3 -m unittest discover -s tests -v` (the lock and the lint) and
+`bash tests/test_capture_wrapper.sh` (capture against a stub client).
 
 ## The slice loop
 
@@ -72,4 +76,4 @@ CLAIM shared files (push the line)  ->  implement, stage explicit paths
 The rest of the collection plugs into this loop: start with
 [rust-voxel-world](../rust-voxel-world/SKILL.md) for the spike, and
 [cross-model-review](../cross-model-review/SKILL.md) for the review half.
-Back to [the collection](../README.md).
+Back to [the collection](https://github.com/TheOrcDev/skills/tree/main/godot-voxel-survival).

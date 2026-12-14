@@ -53,4 +53,4 @@ concept views (front, side, back; flat grey; limbs separated) -> proof of model 
 
 Concept views are made with [concept-art](../concept-art/SKILL.md); the
 humanoid races are in [race-rigs](../race-rigs/SKILL.md). Back to
-[the collection](../README.md).
+[the collection](https://github.com/TheOrcDev/skills/tree/main/godot-voxel-survival).

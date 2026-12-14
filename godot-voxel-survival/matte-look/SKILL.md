@@ -59,4 +59,4 @@ the mood; the engine decides what survives.
 
 Grass, trees, wind and snow are in
 [foliage-weather](../foliage-weather/SKILL.md). Back to
-[the collection](../README.md).
+[the collection](https://github.com/TheOrcDev/skills/tree/main/godot-voxel-survival).

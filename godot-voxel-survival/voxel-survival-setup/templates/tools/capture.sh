@@ -8,6 +8,10 @@
 # Env:
 #   CLIENT_PRESET (default "Linux client"), CLIENT_BIN (default build/export/client/game.x86_64)
 #   FRAME_P99_MS (default 25), FRAME_MAX_MS (default 50)
+# Needs, beside it in tools/: export.sh, gpu_lock.sh, frame_stats.py,
+# contact_sheet.sh (all in this skill). Python 3 with Pillow, and ffmpeg.
+# --res sets the window for client runs; in movie mode it is written to a
+# temporary override.cfg, because Movie Maker ignores --resolution.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 [[ $# -ge 1 ]] || { echo "usage: tools/capture.sh <scenario> [options]" >&2; exit 2; }
@@ -48,9 +52,19 @@ fi
 
 rm -rf "$OUT"; mkdir -p "$OUT"
 
-args=(--resolution "$RES" --audio-driver Dummy)
+args=(--audio-driver Dummy)
 if [[ "$MODE" == movie ]]; then
+	# Movie Maker records the project's VIEWPORT size and ignores --resolution.
+	# An exported game reads override.cfg from beside its executable: set the
+	# viewport there for this run only, and always remove it afterwards.
+	OVERRIDE="$(dirname "$BIN")/override.cfg"
+	[[ -e "$OVERRIDE" ]] && { echo "capture: $OVERRIDE already exists; remove it first" >&2; exit 1; }
+	printf '[display]\n\nwindow/size/viewport_width=%s\nwindow/size/viewport_height=%s\n' \
+		"${RES%x*}" "${RES#*x}" > "$OVERRIDE"
+	trap 'rm -f "$OVERRIDE"' EXIT
 	args+=(--write-movie "$OUT/movie.avi" --fixed-fps "$FPS")
+else
+	args+=(--resolution "$RES")
 fi
 rc=0
 timeout -k 10 "$TIMEOUT" "$BIN" "${args[@]}" -- --qa="$SCENARIO" --qa-out="$OUT" \
@@ -90,7 +104,8 @@ import pathlib, sys
 try:
     from PIL import Image
 except ImportError:
-    print("capture: Pillow not installed, still luma check skipped"); sys.exit(0)
+    # A check that cannot run fails: install Pillow (pip install pillow).
+    sys.exit("CAPTURE FAIL: Pillow is not installed, so the still check cannot run")
 flat = []
 for p in sorted(pathlib.Path(sys.argv[1]).glob("*.png")):
     lo, hi = Image.open(p).convert("L").getextrema()

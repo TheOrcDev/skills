@@ -125,3 +125,21 @@ browser token would farm kits), join radius.
 - [ ] Strings capped at entry; relayed dictionaries whitelisted.
 - [ ] Digest asserted, sample counts > 0, every session stepped.
 - [ ] Nothing a client stands on is client-only data.
+
+## 7. Testing the HostGuard template
+
+The test loads `../templates/host_guard.gd`, so copy this skill's
+`templates/` and `tests/` folders side by side into a Godot 4.7 project (a
+throwaway one is fine) and run it there; no addon is needed:
+
+```sh
+mkdir -p /tmp/guard-test && cd /tmp/guard-test
+printf 'config_version=5\n[application]\nconfig/name="guard-test"\n' > project.godot
+cp -r <skills>/coop-netcode/templates <skills>/coop-netcode/tests .
+godot --headless --path . --import
+godot --headless --path . -s res://tests/test_host_guard.gd        # HOSTGUARD PASS, exit 0
+```
+
+In your game, keep the test beside the guard and add it to `tools/test.sh`.
+Seed a fault once to watch it fail: delete the `is_finite` check in
+`check_dig` and the NaN-radius case fails.

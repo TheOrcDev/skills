@@ -80,4 +80,4 @@ claim + CONTRACT  ->  change Rust  ->  clippy -D warnings + cargo test (from rus
 Networking of ops and chunk deltas is in
 [coop-netcode](../coop-netcode/SKILL.md). Building pads that flatten and
 protect terrain are in [visible-construction](../visible-construction/SKILL.md).
-Back to [the collection](../README.md).
+Back to [the collection](https://github.com/TheOrcDev/skills/tree/main/godot-voxel-survival).

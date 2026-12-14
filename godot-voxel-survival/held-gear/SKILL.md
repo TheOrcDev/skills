@@ -27,13 +27,15 @@ runtime: action clip -> grip hold (socket rotation unblended) -> trail offset (R
 
 ## Rule 41, in one paragraph
 
-Carried and held gear must show bounded, gait-driven lag and swing relative
-to the chest while the character moves, including a tool trailed in the
-hand; nothing may ride the body rigidly "like a rail", and the motion is
-limited so it never penetrates. A diagnostic found 19 of 36 tool and gait
-cases rigid (the spade moved 0.004 mm); a spring driven by the chest's
-acceleration, with limits measured per tool against the posed skin, took it
-to 0 rigid of 36, then 0 of 108 across four races at 30, 60 and 144 fps.
+A tool trailed in the hand (and other settled two-handed carries) must show
+bounded, gait-driven lag and swing relative to the chest while the
+character moves; nothing may ride the body rigidly "like a rail", and the
+motion is limited so it never touches the skin. A diagnostic on the Orc
+found 19 of 36 tool and gait cases rigid (the spade moved 0.004 mm). A spring
+driven by a chest marker's linear and angular acceleration, with limits
+measured per tool against the posed skin, took it to 0 rigid of 36 on the
+Orc, 0 of 108 on the other three races at 60 fps, and all 219 live cases
+clear of the skin across four races at 30, 60 and 144 fps.
 
 ## Hard gates
 
@@ -62,4 +64,4 @@ to 0 rigid of 36, then 0 of 108 across four races at 30, 60 and 144 fps.
 The body, clips and runtime order are in [race-rigs](../race-rigs/SKILL.md).
 Builders carrying timber are in
 [visible-construction](../visible-construction/RULES.md). Back to
-[the collection](../README.md).
+[the collection](https://github.com/TheOrcDev/skills/tree/main/godot-voxel-survival).
