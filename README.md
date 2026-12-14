@@ -340,6 +340,24 @@ npx shadcn@latest add TheOrcDev/skills/learn-it
 
 Call it with `/learn-it`, "teach me X", or "walk me through this doc."
 
+### `delusional-prompts` - ten big prompts, planned then run with proof
+
+Ten deliberately over-ambitious prompts for any project: "make this 100x faster", "delete half the codebase without breaking anything", "find every memory leak", "find every hidden rule in this project" and six more, from [@poteto](https://x.com/poteto/status/2126754224843473374). The agent scans the project, writes one plan per prompt with a measured baseline, ranks them by impact versus effort, then **stops** so you pick. Picked plans run with rules: measure before and after, a different model reviews, every fix gets a test that fails on the old code, and the report states the real gain against the target, even when it is 2x and not 100x. It ends by turning the lessons into a project skill.
+
+Install for Codex, Claude Code, Cursor, and other supported agents:
+
+```bash
+npx skills add TheOrcDev/skills --skill delusional-prompts
+```
+
+Install into Claude Code through the shadcn registry:
+
+```bash
+npx shadcn@latest add TheOrcDev/skills/delusional-prompts
+```
+
+Call it with `/delusional-prompts`, "run the delusional prompts on this project", or "make plans for all ten."
+
 ---
 
 **Lok'tar Ogar!** 🪓

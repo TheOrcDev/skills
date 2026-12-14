@@ -3956,6 +3956,79 @@
           "target": "~/.claude/skills/trailer-pipeline/tests/test_page_video.sh"
         }
       ]
+    },
+    {
+      "name": "delusional-prompts",
+      "type": "registry:item",
+      "title": "Delusional Prompts",
+      "description": "Plans, then runs, ten deliberately over-ambitious prompts on any project: scan, one plan per prompt with a measured baseline, a ranked summary, a stop for the user to pick, then runs with rules (measure before and after, a different model reviews, every fix gets a test that fails on the old code, the real gain reported against the target). One reference file per prompt and a plan template. Idea from @poteto. Installs to ~/.claude/skills/delusional-prompts/.",
+      "files": [
+        {
+          "path": "skills/delusional-prompts/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/delusional-prompts/SKILL.md"
+        },
+        {
+          "path": "skills/delusional-prompts/README.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/delusional-prompts/README.md"
+        },
+        {
+          "path": "skills/delusional-prompts/references/01-make-it-100x-faster.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/delusional-prompts/references/01-make-it-100x-faster.md"
+        },
+        {
+          "path": "skills/delusional-prompts/references/02-delete-half-the-code.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/delusional-prompts/references/02-delete-half-the-code.md"
+        },
+        {
+          "path": "skills/delusional-prompts/references/03-different-model-reviews.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/delusional-prompts/references/03-different-model-reviews.md"
+        },
+        {
+          "path": "skills/delusional-prompts/references/04-study-the-real-thing.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/delusional-prompts/references/04-study-the-real-thing.md"
+        },
+        {
+          "path": "skills/delusional-prompts/references/05-be-empirical.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/delusional-prompts/references/05-be-empirical.md"
+        },
+        {
+          "path": "skills/delusional-prompts/references/06-find-every-memory-leak.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/delusional-prompts/references/06-find-every-memory-leak.md"
+        },
+        {
+          "path": "skills/delusional-prompts/references/07-find-every-hidden-rule.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/delusional-prompts/references/07-find-every-hidden-rule.md"
+        },
+        {
+          "path": "skills/delusional-prompts/references/08-two-models-argue.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/delusional-prompts/references/08-two-models-argue.md"
+        },
+        {
+          "path": "skills/delusional-prompts/references/09-bugs-into-tests.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/delusional-prompts/references/09-bugs-into-tests.md"
+        },
+        {
+          "path": "skills/delusional-prompts/references/10-lessons-into-skills.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/delusional-prompts/references/10-lessons-into-skills.md"
+        },
+        {
+          "path": "skills/delusional-prompts/templates/plan.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/delusional-prompts/templates/plan.md"
+        }
+      ]
     }
   ]
 }
